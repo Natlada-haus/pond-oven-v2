@@ -1,6 +1,19 @@
 # Pond Oven: Changelog
 Web prototype (static HTML/JS/canvas, no build step), live at https://natlada-haus.github.io/pond-oven/. Development stays on the web; the latest web version is the reference for a future native app port (P'Joe). All times are ICT (UTC+7).
 
+## 20261211r6b · 11 Dec 2026
+- Full-body live chef on the Tools screen, reusing the outfit compositor with equipped tool hats and free preview buttons. Desktop chef stands beside the board; phone preview keeps the item list clear.
+- Matching 16:9 shop interior generated with Codex image_generation (327 KB WebP), with visible counter and stone floor. Wide title chef stands on the floor clear of Start and menu cards; portrait room art is preserved.
+- Smooth eased entrances, grounded breathing and shadows, oven steam/firelight and window dust, cooking puffs and softer slice feedback. Both particle pools share a 40-effect cap and stop under Reduce Motion.
+- Settings fix: audio unlock no longer resets native checkbox clicks. All four preferences persist; independent SFX mute, music pause/resume, reduced-motion body state, and haptics gating apply immediately. Switch knobs stay centred.
+- Readable 460 px desktop AI Brain drawer, larger HUD pill, single craving tag, spacious critic bars and short reviews with two facts from the actual pizza.
+
+## 20261211r6 · 11 Dec 2026
+- On-device AI Craving Orders: Thai mood fragments, flavor/texture desires, a visible opt-in, and a guaranteed second-order introduction on the first played day. All ten toppings are available in two cozy pantry trays using the existing art and gestures.
+- AI Pizza Critic: cosine flavor alignment, normalized topping geometry, sauce/cheese coverage, actual bake and cut symmetry; craving rewards use the existing star/coin economy and retry payment cap. Classic recipe scoring remains intact.
+- Adaptive Pond Director: local EMA style profile, favorite ingredients, 2–4 desire complexity, mood variation, and bounded ±15% optional patience pacing.
+- Live parchment AI Brain inspector with paired taste bars, topping map, director meters and honest on-device / AI-assisted production disclosure. No network or external model.
+
 ## v1, 29 Nov 2026: first playable (commit 7e6768a)
 - One-pizza vertical slice for mobile portrait. A duck customer orders, then 6 touch steps: dough stretch, sauce swirl, cheese sprinkle, topping drag, oven timing (under/perfect/burnt), slice swipes.
 - Score 0–100, stars and coins (localStorage). 3 customers and recipes rotate.

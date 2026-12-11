@@ -2,7 +2,7 @@
 // hand-drawn sprite images (see assets.js). Colours follow the −15%-orange palette.
 import { PAL } from "./config.js";
 import { TAU, clamp, mix, rng, makeCanvas } from "./util.js";
-import { IMG, TOP, CHEESE } from "./assets.js";
+import { IMG, TOP, CHEESE } from "./assets.js?v=20261211r6b";
 
 const OUT = PAL.outline;
 const OUT_SOFT = "rgba(107,62,42,.62)";
@@ -60,7 +60,7 @@ export function drawDuckSprite(c, img, o) {
   c.translate(o.x, o.y);
   if (o.shadow !== false) {
     // v5c push2: soft contact shadow (radial, no hard edge) right under the feet; it shrinks/fades as the duck lifts
-    const up = Math.max(0, o.lift || 0), k = 1 / (1 + up / 40), rx = w * 0.46 * k, ry = h * 0.06 * k;
+    const up = Math.max(0, o.lift || 0), k = 1 / (1 + up / 40), rx = w * .46 * k * (1 + (o.sq || 0) * .6), ry = h * .06 * k;
     c.save(); c.translate(0, -3); c.scale(1, ry / rx);
     const gr = c.createRadialGradient(0, 0, 0, 0, 0, rx);
     gr.addColorStop(0, `rgba(70,34,18,${0.42 * k})`); gr.addColorStop(0.5, `rgba(70,34,18,${0.26 * k})`); gr.addColorStop(1, "rgba(80,40,22,0)");

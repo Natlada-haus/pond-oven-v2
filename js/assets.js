@@ -5,7 +5,7 @@ import { makeCanvas, rng } from "./util.js";
 
 const BASE = "assets/img/";
 const LIST = {
-  "bg-shop": "bg-shop.webp", "bg-shop-front": "bg-shop-front.webp", "bg-table": "bg-table.webp", "bg-desk": "bg-desk.webp?v=20261203a", "bg-oven": "bg-oven.webp", "table-wood": "table-wood.webp", "table-gingham": "table-gingham.webp",
+  "bg-shop": "bg-shop.webp", "bg-shop-wide": "bg-shop-wide.webp", "bg-shop-front": "bg-shop-front.webp", "bg-table": "bg-table.webp", "bg-desk": "bg-desk.webp?v=20261203a", "bg-oven": "bg-oven.webp", "table-wood": "table-wood.webp", "table-gingham": "table-gingham.webp",
   chef: "chef.webp", "chef-nohat": "chef-nohat.webp", peel: "peel.webp", plate: "plate.webp", dough: "dough.webp",
 };
 // customers: <id>-happy | -neutral | -meh

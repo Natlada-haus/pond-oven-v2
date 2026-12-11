@@ -55,8 +55,10 @@ export class Audio {
   applyVolume() {
     if (!this.ctx) return;
     const v = this.muted ? 0 : this.volume * 0.9;
-    this.master.gain.setTargetAtTime(v, this.ctx.currentTime, 0.03);
-    if (this.musMaster) this.musMaster.gain.setTargetAtTime(v, this.ctx.currentTime, 0.03);
+    this.master.gain.cancelScheduledValues(this.ctx.currentTime);
+    if (this.muted) this.master.gain.value = 0;
+    else this.master.gain.setTargetAtTime(v, this.ctx.currentTime, 0.03);
+    if (this.musMaster) this.musMaster.gain.setTargetAtTime(this.volume * .9, this.ctx.currentTime, 0.03);
   }
   setVolume(v) { this.volume = v; this.applyVolume(); }
   setMuted(m) { this.muted = m; this.applyVolume(); }
@@ -352,11 +354,13 @@ export class Audio {
     if (le >= ls + LOOP - 0.002) { src.loopStart = ls; src.loopEnd = Math.min(le, ls + LOOP); }
     const g = this.ctx.createGain(); g.gain.value = 0.0001; src.connect(g); g.connect(this.mus);
     g.gain.setTargetAtTime(0.55, this.ctx.currentTime, 0.6);
-    src.start(0, ls); this._musicSrc = src; this._musicGain = g;
+    const offset = (this._musicOffset || 0) % (src.loopEnd - src.loopStart || LOOP);
+    src.start(0, ls + offset); this._musicStartedAt = this.ctx.currentTime - offset; this._musicSrc = src; this._musicGain = g;
   }
   stopMusic() {
     const src = this._musicSrc, g = this._musicGain; this._musicSrc = null; this._musicGain = null;
     if (!src || !this.ctx) return;
-    g.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.25); try { src.stop(this.ctx.currentTime + 1.2); } catch (e) {}
+    this._musicOffset = Math.max(0, this.ctx.currentTime - (this._musicStartedAt || 0));
+    g.gain.cancelScheduledValues(this.ctx.currentTime); g.gain.value = 0; try { src.stop(); } catch (e) {}
   }
 }

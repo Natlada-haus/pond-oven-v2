@@ -23,6 +23,7 @@ const n = (k) => Math.max(1, Math.round(k * scale * (reduced ? 0.5 : 1)));
 function sprite(k) { return IMG["fx/" + k]; }
 /** presets: puff, drop, splat, sparkle, twinkle, steam, conf, star, coin, pop */
 export function fx(kind, x, y, o = {}) {
+  if (reduced) return;
   const count = n(o.n || 1);
   for (let i = 0; i < count; i++) {
     const a = o.a ?? Math.random() * TAU, sp = (o.sp ?? 60) * R(0.4, 1);
