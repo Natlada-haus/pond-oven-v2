@@ -1,6 +1,12 @@
 # Pond Oven: Changelog
 Web prototype (static HTML/JS/canvas, no build step), live at https://natlada-haus.github.io/pond-oven-v2/. Development stays on the web; the latest web version is the reference for a future native app port (P'Joe). All times are ICT (UTC+7).
 
+## 20261211r8 · Nadda iPhone fixes · 11 Dec 2026
+- Phone title: the painted shop is framed higher so เชฟปิ๊ง and ลุงนา stand on the stone floor in front of the counter (not on the cloth), with firmer contact shadows.
+- Chalkboard: the player's shop name is now the big line 1 (tap to rename, auto-shrinks for long names); "Pond Oven" is a quiet line 2; the English tagline is gone from the board.
+- Phone cookbook: the painted map is the hero (~67% of the screen), the parchment dock is compact (level + recipe left, «เล่นด่าน X» right, 4 tiles below, page number in the book header), and level circles are smaller (~39px).
+- Dress-up is the only source of the chef's look: the skills slot never changes her hat anywhere. Tools tab «หมวก» → «สกิล» (skill names, same bonuses), look-only hats removed from it, header «สกิล & เครื่องมือเชฟ», menu tile «สกิลเชฟ».
+
 ## 20261211r7 · Team Mega-Polish · 11 Dec 2026
 - Clean first visit: naming is opt-in from the tile or pencil, with a short เชฟปิ๊ง greeting and an existing painted Uncle Na duck, gentle reduced-motion-aware breathing and a contact shadow.
 - Balanced framed cookbook recipe card with a primary level CTA, selection-specific ingredients, deep cocoa parchment text, one Quests and one Settings control, and 48 px mobile map controls. Mobile keeps the selected label clear of the other level numbers.

@@ -1,7 +1,7 @@
 // v5 game content: toppings, recipes, customers (voices), special requests, days, shop.
 // Everything Thai-first; English is the small second line.
-import { rng } from "./util.js?v=20261211r7";
-import { BOOK } from "./levels/book01.js?v=20261211r7";
+import { rng } from "./util.js?v=20261211r8";
+import { BOOK } from "./levels/book01.js?v=20261211r8";
 
 // sprite = image file under assets/img (checked by eye). spicy marks the chili.
 export const TOPPINGS = {
@@ -319,12 +319,12 @@ function dayOrdersBase(n, festival) {
 // items without a perk are cosmetics (the v5 decorations). Starter hat / plate have NO perk.
 // hat: drawn behind Chef Ping's head, replacing the white hat (push5). plate: used on serve + result + share card. decor: shown in the shop scene.
 export const SHOP = [
-  { id: "hat-classic", kind: "hat", th: "หมวกเชฟขาว", en: "Classic hat", price: 0, img: null },
-  { id: "hat-sage", kind: "hat", th: "หมวกปราชญ์ใบเสจ", en: "Sage leaf hat", perk: true, img: "hats/hat-sage" },
-  { id: "hat-bolt", kind: "hat", th: "หมวกสายฟ้า", en: "Lightning hat", perk: true, img: "hats/hat-bolt" },
-  { id: "hat-knead", kind: "hat", th: "หมวกนวดแป้ง", en: "Kneading hat", perk: true, img: "hats/hat-knead" },
-  { id: "hat-baker", kind: "hat", th: "หมวกนักอบ", en: "Baker's hat", perk: true, img: "hats/hat-baker" },
-  { id: "hat-crown", kind: "hat", th: "หมวกมงกุฎทอง", en: "Golden crown hat", perk: true, img: "hats/hat-crown" },
+  { id: "hat-classic", kind: "hat", th: "ไม่ใช้สกิล", en: "No skill", price: 0, img: null },
+  { id: "hat-sage", kind: "hat", th: "สกิลปราชญ์ใบเสจ", en: "Sage leaf skill", perk: true, img: "hats/hat-sage" },
+  { id: "hat-bolt", kind: "hat", th: "สกิลสายฟ้า", en: "Lightning skill", perk: true, img: "hats/hat-bolt" },
+  { id: "hat-knead", kind: "hat", th: "สกิลนวดแป้ง", en: "Kneading skill", perk: true, img: "hats/hat-knead" },
+  { id: "hat-baker", kind: "hat", th: "สกิลนักอบ", en: "Baker skill", perk: true, img: "hats/hat-baker" },
+  { id: "hat-crown", kind: "hat", th: "สกิลมงกุฎทอง", en: "Golden crown skill", perk: true, img: "hats/hat-crown" },
   { id: "hat-polka", kind: "hat", th: "หมวกลายจุดชมพู", en: "Pink polka hat", price: 160, img: "hats/hat-polka" },
   { id: "plate-classic", kind: "plate", th: "จานเรียบ", en: "Plain plate", price: 0, img: "plate" },
   { id: "plate-cream", kind: "plate", th: "จานดอกไม้ครีม", en: "Cream flower plate", perk: true, img: "plates-2" },
@@ -375,7 +375,7 @@ export const CORNERS = [
 // ── v6 creator: layered chef (body + hair + top + bottom + shoes + hat + held item). ALL cosmetic by default; coins buy looks only.
 // Kept OUT of SHOP; ownership lives in save.owned["c-…"]. Rows come from looks-data.js (generated with the art):
 // [kind, slug, th, en, price, hasLayer]. layer art = assets/img/chef/l-<kind>-<slug>.webp, tile = t-<kind>-<slug>.webp.
-import { LOOK_ROWS, CHEF_SPR } from "./looks-data.js?v=20261211r7";
+import { LOOK_ROWS, CHEF_SPR } from "./looks-data.js?v=20261211r8";
 export { CHEF_SPR };
 export const LOOK_TABS = [
   { k: "hair", kind: "c-hair", th: "ทรงผม", en: "Hair", ico: "bob" },

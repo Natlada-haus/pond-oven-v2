@@ -1,19 +1,19 @@
-import { unglue } from "./textfix.js?v=20261211r7";
-import { PondAI } from "./pond-ai.js?v=20261211r7";
-import { createBrain, criticMarkup } from "./pond-ai-ui.js?v=20261211r7";
-import { GAME_TITLE, TAGLINE_TH, TAGLINE_EN, VERSION, STORAGE_KEY, PAL, CHEF, STEPS, INSTR, WEIGHTS, BAKE, BG } from "./config.js?v=20261211r7";
-import { REWARDS, TOPPINGS, TOP_ORDER, TOP_PITCH, RECIPES, CUSTOMERS, REQ_PENALTY, reqText, dayDef, dayOrders, DAY_COUNT, SHOP, SHOP_RENAME, DECOR_POS, difficulty, CORNERS, buildOrder, helloLine, LOOKS, LOOK_TABS, LOOK_DEFAULT, SKINS, CHEF_ON_PLATE, CHEF_SPR, SPECIALS, GUESTS, custDef } from "./content.js?v=20261211r7";
-import { BOOK, PAGES, ZONES, ZONE_RECT, SHELF } from "./levels/book01.js?v=20261211r7";
-import { PERKS, DECOR_PERKS, LOOK_PERKS, DECOR_TOTAL_CAP, BONUS_CAP, bonusTotal, decorTotal, decorLine, lookLine, getPerkFrom, tierOf, perkLine, STAT_ICON } from "./perks.js?v=20261211r7";
-import { questState, questEvent, questText, progressOf, allDone, REWARD, dateStr } from "./quests.js?v=20261211r7";
-import { fx, fxInit, fxUpdate, fxDraw, fxCount, fxReduced, fxQuality, fxClear, FX_MAX } from "./fx.js?v=20261211r7";
-import { prepareTiers, composite } from "./cookbook.js?v=20261211r7";
-import { getStorePrice, restorePurchases, parentalGate, TIPS } from "./store.js?v=20261211r7";
-import { clamp, lerp, TAU, easeOutBack, easeInOutCubic, rng, spring, makeCanvas, rgba } from "./util.js?v=20261211r7";
-import { renderPizza, drawFire, drawGlow, drawPeel, drawPlate, drawHeart, drawSparkle, drawRays, drawDuckSprite, hatRise, drawToppingSprite, coverRect, ell, circ, rr } from "./art.js?v=20261211r7";
-import { IMG, BOWL, preload, imgURL, loadLazy } from "./assets.js?v=20261211r7";
-import { Audio } from "./audio.js?v=20261211r7";
-import { track, events as playLog, exportJSON as playLogJSON, clearEvents as clearPlayLog } from "./analytics.js?v=20261211r7";
+import { unglue } from "./textfix.js?v=20261211r8";
+import { PondAI } from "./pond-ai.js?v=20261211r8";
+import { createBrain, criticMarkup } from "./pond-ai-ui.js?v=20261211r8";
+import { GAME_TITLE, TAGLINE_TH, TAGLINE_EN, VERSION, STORAGE_KEY, PAL, CHEF, STEPS, INSTR, WEIGHTS, BAKE, BG } from "./config.js?v=20261211r8";
+import { REWARDS, TOPPINGS, TOP_ORDER, TOP_PITCH, RECIPES, CUSTOMERS, REQ_PENALTY, reqText, dayDef, dayOrders, DAY_COUNT, SHOP, SHOP_RENAME, DECOR_POS, difficulty, CORNERS, buildOrder, helloLine, LOOKS, LOOK_TABS, LOOK_DEFAULT, SKINS, CHEF_ON_PLATE, CHEF_SPR, SPECIALS, GUESTS, custDef } from "./content.js?v=20261211r8";
+import { BOOK, PAGES, ZONES, ZONE_RECT, SHELF } from "./levels/book01.js?v=20261211r8";
+import { PERKS, DECOR_PERKS, LOOK_PERKS, DECOR_TOTAL_CAP, BONUS_CAP, bonusTotal, decorTotal, decorLine, lookLine, getPerkFrom, tierOf, perkLine, STAT_ICON } from "./perks.js?v=20261211r8";
+import { questState, questEvent, questText, progressOf, allDone, REWARD, dateStr } from "./quests.js?v=20261211r8";
+import { fx, fxInit, fxUpdate, fxDraw, fxCount, fxReduced, fxQuality, fxClear, FX_MAX } from "./fx.js?v=20261211r8";
+import { prepareTiers, composite } from "./cookbook.js?v=20261211r8";
+import { getStorePrice, restorePurchases, parentalGate, TIPS } from "./store.js?v=20261211r8";
+import { clamp, lerp, TAU, easeOutBack, easeInOutCubic, rng, spring, makeCanvas, rgba } from "./util.js?v=20261211r8";
+import { renderPizza, drawFire, drawGlow, drawPeel, drawPlate, drawHeart, drawSparkle, drawRays, drawDuckSprite, hatRise, drawToppingSprite, coverRect, ell, circ, rr } from "./art.js?v=20261211r8";
+import { IMG, BOWL, preload, imgURL, loadLazy } from "./assets.js?v=20261211r8";
+import { Audio } from "./audio.js?v=20261211r8";
+import { track, events as playLog, exportJSON as playLogJSON, clearEvents as clearPlayLog } from "./analytics.js?v=20261211r8";
 
 const $ = (s) => document.querySelector(s);
 const cv = $("#cv");
@@ -100,6 +100,7 @@ function migrate(o) {
 try {
   const raw = localStorage.getItem(STORAGE_KEY);
   if (raw) save = migrate(JSON.parse(raw));
+  if (save.hat && !PERKS[save.hat]) save.hat = "hat-classic"; // r8: the skills slot only holds skills (looks live in Dress-up)
 } catch (e) { /* private mode */ }
 function persist() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(save)); } catch (e) { /* ignore */ } }
 const unlockedDay = () => { let n = 1; while (save.days[n] >= 1) n++; return n; }; // next day opens with ≥1 star
@@ -240,7 +241,7 @@ function resize() {
   layoutTrays();
   document.documentElement.style.setProperty("--toast", Math.round(L.py - 36) + "px");
   // background art placement (cover-fit to the whole viewport) + anchors derived from the images
-  const e = extents();
+  const e = extents(), so0 = BG.shop.oven;
   L.bgShop = coverRect(BG.W, BG.H, e, BG.shop.focusX, { imgY: BG.shop.counterY, y: Math.max(455, Math.round(H * 0.583)) });
   if (IMG["bg-shop-wide"]) { const im = IMG["bg-shop-wide"]; L.bgRoom = coverRect(im.width, im.height, e, im.width / 2); }
   L.bgTable = coverRect(BG.W, BG.H, e, BG.table.focusX);
@@ -248,6 +249,12 @@ function resize() {
   // shop diorama (shop scene): the whole painted shop, image rows 120–1060, fitted into the top part of the screen
   { const top = st + 34, k = Math.max(390 / BG.W, (H * 0.43) / 940); L.bgDio = { k, x: 195 - 470 * k, y: top - 120 * k, toX: (ix) => 195 + (ix - 470) * k, toY: (iy) => top + (iy - 120) * k, w: BG.W * k, h: BG.H * k }; }
   L.counterY = Math.round(L.bgShop.toY(BG.shop.counterY));
+  // r8: phone title framing — the painted room is lifted so the stone floor band rises behind «เริ่มเลย!»;
+  // the counter's base (image row 1003) sits ~40px above the characters' feet, so Chef Ping + Uncle Na stand ON the floor in front of it
+  { const coverK = Math.max((e.x1 - e.x0) / BG.W, (e.y1 - e.y0) / BG.H), feet = Math.min(H - sb - 214, H * 0.745), base = feet - Math.max(30, Math.min(44, H * 0.05));
+    const k = Math.max(coverK, (e.y1 - base) / (BG.H - 1003)), oy = Math.min(e.y0, base - 1003 * k), ox = Math.min(e.x0, Math.max(e.x1 - BG.W * k, 195 - BG.shop.focusX * k));
+    L.bgTitle = { x: ox, y: oy, k, w: BG.W * k, h: BG.H * k, toX: (ix) => ox + ix * k, toY: (iy) => oy + iy * k };
+    L.ovenT = { x: L.bgTitle.toX(so0.x), y: L.bgTitle.toY(so0.y), r: so0.r * k }; }
   const so = BG.shop.oven;
   L.oven = { x: L.bgShop.toX(so.x), y: L.bgShop.toY(so.y), r: so.r * L.bgShop.k };
   // oven close-up scene: mouth geometry from the painted oven
@@ -291,6 +298,8 @@ function layoutTrays() {
 }
 function extents(sc = 1) { return { x0: -G.ox / G.s, y0: -G.oy / G.s, x1: (G.vw - G.ox) / G.s, y1: (G.vh - G.oy) / G.s }; }
 // polish-1202 (batch 12): where the painted art does not reach the screen edge (tall phones) its edge rows are stretched out — no flat band / seam
+const titleFrame = () => G.scene === "title" && !G.wide && G.L.bgTitle; // r8: phone title uses its own lifted room framing
+const shopR = () => titleFrame() ? G.L.bgTitle : G.L.bgShop;
 function edgeFill(g, im, r) {
   const e = extents(); if (!im) return;
   if (r.y > e.y0 + 0.5) { g.drawImage(im, 0, 0, im.width, 3, r.x, e.y0 - 1, r.w, r.y - e.y0 + 2); g.fillStyle = "rgba(90,45,25,.18)"; g.fillRect(r.x, e.y0 - 1, r.w, r.y - e.y0 + 2); }
@@ -333,9 +342,9 @@ function bg0(name) {
     tg.fillStyle = fg; tg.fillRect(0, 0, w, h);
     g.save(); g.shadowColor = "rgba(60,25,10,.35)"; g.shadowBlur = 18; g.drawImage(tc, x, y); g.restore();
   }
-  else if (name === "shop") { const r = L.bgShop; edgeFill(g, IMG["bg-shop"], r); g.drawImage(IMG["bg-shop"], r.x, r.y, r.w, r.h); }
+  else if (name === "shop") { const r = shopR(); edgeFill(g, IMG["bg-shop"], r); g.drawImage(IMG["bg-shop"], r.x, r.y, r.w, r.h); }
   else if (name === "counter") { // counter + items layer, drawn over the customer
-    const r = L.bgShop, im = IMG["bg-shop-front"];
+    const r = shopR(), im = IMG["bg-shop-front"];
     g.drawImage(im, r.x, r.toY(BG.shop.frontTop), im.width * r.k, im.height * r.k);
   } else if (name === "creator") { // v5c creator stage: the staged shop plate, chef lifted out (cream until it has loaded)
     const e = extents(), r = (G.crL || crLayout()).stage, im = IMG["creator/chef-stage"];
@@ -569,7 +578,7 @@ function updateDuck(d, dt) {
 function duckImg(d) {
   const k = d.look.sprite;
   if (k === "chef") return IMG.chef;
-  if (k === "human") return chefArt(save.look, G.scene === "creator" ? null : G.scene === "shop" ? (G.shopTryHat || save.hat) : save.hat) || IMG.chef;
+  if (k === "human") return chefArt(save.look) || IMG.chef; // r8: Dress-up is the only source of the chef look; skills never change her hat
   return IMG[`${k}-${d.mood}`] || IMG[`${k}-neutral`] || IMG[`${k}-happy`];
 }
 const duckH = (d) => DUCK_H * d.scale;
@@ -773,7 +782,6 @@ function recolored(it, v, img, k) { // → drawable (the original image when v =
 }
 function chefArt(look, toolHat = null) {
   const body = IMG["chef/l-body"]; if (!body) return null;
-  if (G.scene === "shop" && toolHat === "hat-classic") look = {...look, hat:"c-hat-chef"};
   wantLayers(look);
   const skin = SKINS[look.skin] ? look.skin : 2;
   const cols = look.col || {};
@@ -1475,7 +1483,7 @@ function layoutTitleChef() {
 SCENES.title = {
   enter() {
     // v5c push2: feet planted on the painted stone floor in front of the counter (bg-image coords), never on the counter face
-    { const r = G.L.bgShop, base = r.toY(BG.shop.counterY + 218), floor = r.toY(BG.shop.counterY + 307);
+    { const r = G.wide ? G.L.bgShop : G.L.bgTitle, base = r.toY(BG.shop.counterY + 218), floor = r.toY(BG.shop.counterY + 307);
       // v5c creator: the human chef (same height as the old duck so the hello bubble keeps its room; body centred, peel left)
       // polish-1202: feet stay above the Start button + the bottom card bar; chef stands right of centre so the hello bubble sits beside her head
       G.chef = makeDuck(IMG["chef/l-body"] ? HUMAN : CHEF, 238, Math.round(Math.min(Math.max(base + 12, floor), G.H - (innerHeight <= 720 ? 108 : G.sb + 96) - 70)), clamp((G.H - 170 - 300) / 190, 0.9, 1.45));
@@ -2620,8 +2628,9 @@ function cbLayout() {
     const bannerTop = pageTop + (ph-340*kb)/2 + 12;
     return {pageTop,ph,pw,left,dx,kb,bannerTop,tilesTop:bannerTop+212};
   }
-  const ph = Math.min(490, H-sb-pageTop-318), pw = ph*2/3, bannerTop=pageTop+ph-8;
-  return {pageTop,ph,pw,left:(390-pw)/2,kb:1,bannerTop,tilesTop:bannerTop+212};
+  // r8 (Nadda): on phones the painted map is the hero (~2/3 of the screen) and the parchment dock stays compact (~23%)
+  const bannerTop = Math.round(H - sb - 166), room = bannerTop - 10 - pageTop, ph = Math.max(300, Math.min(567, room)), pw = ph * 2 / 3;
+  return {pageTop:pageTop + Math.max(0, (room - ph) / 2),ph,pw,left:(390-pw)/2,kb:1,bannerTop,tilesTop:bannerTop+82,compact:true};
 }
 function renderCookbook(anim) {
   const page = G.cbPage, P = PAGES[page - 1], Lt = cbLayout(), k = Lt.pw / 374, el = $("#cookbook");
@@ -2635,11 +2644,11 @@ function renderCookbook(anim) {
   h += `<div class="cb-page" style="left:${Lt.left}px;top:${Lt.pageTop}px;width:${Lt.pw}px;height:${Lt.ph}px"><canvas id="cb-cv"></canvas></div>`;
   h += `<button class="cb-head lab" id="cb-head" style="top:${Lt.pageTop + 6 * k}px;width:${Math.round(300 * k)}px;height:${Math.round(70 * k)}px;padding:${(6 * k).toFixed(1)}px ${(16 * k).toFixed(1)}px">
     <b class="ink" style="font-size:${(17 * k).toFixed(1)}px">ตำราพิซซ่าของราชาเป็ด</b>
-    <span class="ink" style="font-size:${Math.max(Math.min(13, 12 / Math.min(1, G.s)), 12 * k).toFixed(1)}px">${k < 0.95 ? "เล่ม 1 · " : "เล่ม 1 · หมู่บ้านเป็ด · "}<img src="${UI("ui-star")}" alt=""> ${levelStars()}/60${k < 0.8 ? "" : " · ดูชั้นตำรา"}</span></button>`;
+    <span class="ink" style="font-size:${Math.max(Math.min(13, 12 / Math.min(1, G.s)), 12 * k).toFixed(1)}px">${k < 0.95 ? "เล่ม 1 · " : "เล่ม 1 · หมู่บ้านเป็ด · "}<img src="${UI("ui-star")}" alt=""> ${levelStars()}/60${Lt.compact ? ` · หน้า ${page}/4` : k < 0.8 ? "" : " · ดูชั้นตำรา"}</span></button>`;
   for (let i = 0; i < 5; i++) {
     const n = firstN + i, L = LV(n), z = ZONES[i], x = Lt.left + (z.node[0] / 1024) * Lt.pw, y = Lt.pageTop + (z.node[1] / 1536) * Lt.ph;
     const stt = levelState(n), stars = save.days[n] || 0;
-    let nh = `<button class="node ${stt}${n === selected ? " selected" : ""}" data-n="${n}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--k:${Math.max(0.92 * k, 48 / (46 * G.s)).toFixed(3)}"><span class="nn">${n}</span>`;
+    let nh = `<button class="node ${stt}${n === selected ? " selected" : ""}" data-n="${n}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--k:${(Lt.compact ? 0.84 : Math.max(0.92 * k, 48 / (46 * G.s))).toFixed(3)}"><span class="nn">${n}</span>`;
     if (stt === "done") [[-30, -12], [-6, -38], [18, -12]].forEach(([dx, dy], j) => { nh += `<img class="st" src="${UI(j < stars ? "ui-star" : "ui-star0")}" style="left:${23 + dx - 8}px;top:${23 + dy - 8}px" alt="">`; });
     if (stt === "todo") nh += `<img class="lk" src="${UI("ui-lock")}" alt="">`;
     if (stt === "cur") nh += `<span class="ring" aria-hidden="true"></span>`;
@@ -2667,7 +2676,7 @@ function renderCookbook(anim) {
   h += `<button id="cb-play" class="btn plank cb-play" style="top:${B+150}px">เล่นด่าน ${selected}</button>`;
   // tile bar (icon set C)
   const tile = (id, img, th, en, hot) => `<button class="tile${hot ? " hot" : ""}" id="${id}"><img src="${["tile-dress","tile-names"].includes(img) ? `assets/img/ui/${img}.webp` : UI(img)}" alt=""><b>${th}</b><small>${en}</small>${id === "t-daily" ? questBadge() : ""}</button>`;
-  h += `<div class="tiles" style="top:${Lt.tilesTop}px">${tile("t-dress", "tile-dress", "แต่งตัวเชฟ", "")}${tile("t-tools", "tile-tools", "เครื่องมือ", "Tools shop")}${tile("t-ducks", "tile-ducks", "สมุดลูกค้า", "Customers")}${tile("t-names", "tile-names", "ตั้งชื่อ", "")}</div>`;
+  h += `<div class="tiles" style="top:${Lt.tilesTop}px">${tile("t-dress", "tile-dress", "แต่งตัวเชฟ", "")}${tile("t-tools", "tile-tools", "สกิลเชฟ", "Skills & tools")}${tile("t-ducks", "tile-ducks", "สมุดลูกค้า", "Customers")}${tile("t-names", "tile-names", "ตั้งชื่อ", "")}</div>`;
   h += `<div class="cb-foot" style="top:${Lt.tilesTop + 92}px">${curN ? `ด่านที่เล่นอยู่: ด่าน ${curN} · ${LV(curN).th}` : "ผ่านครบทุกด่านแล้ว"} · หน้า ${page}/4</div></div>`;
   el.innerHTML = h;
   { // r7: the page arrows sit under the book (not inside the right-hand column); the title centres on the page
@@ -2677,6 +2686,15 @@ function renderCookbook(anim) {
     Object.assign(tl.style, { left: Lt.left + 6 + "px", right: "auto", top: tabsY + "px" }); Object.assign(tr.style, { left: Lt.left + Lt.pw - 54 + "px", right: "auto", top: tabsY + "px" });
     el.querySelectorAll(".tab-hint").forEach((t) => { const r = t.classList.contains("r"); Object.assign(t.style, r ? { left: "auto", right: (390 - (Lt.left + Lt.pw - 56)) + "px" } : { left: (Lt.left + 56) + "px", right: "auto" }, { top: (tabsY + 10) + "px" }); });
     $("#cb-head").style.left = Lt.left + Lt.pw / 2 + "px";
+  }
+  el.classList.toggle("cb-compact", !!Lt.compact);
+  if (Lt.compact) { // r8: one compact dock — level + recipe on the left, «เล่นด่าน X» on the right, the 4 tiles below
+    const B = Lt.bannerTop, S = (sel, st) => { const n = el.querySelector(sel); if (n) Object.assign(n.style, st); };
+    S(".cb-recipe-frame", { top: B + "px", height: Math.max(150, G.H - B - 4) + "px" });
+    const rb = el.querySelector(".bn-ribbon b"); if (rb) { let fs = 18; rb.style.fontSize = ""; while (fs > 13 && rb.scrollWidth > rb.clientWidth + 0.5) rb.style.fontSize = --fs + "px"; }
+    S(".bn-ribbon", { top: B + 10 + "px" }); S(".cb-selected-recipe", { top: B + 42 + "px" });
+    S("#cb-play", { top: B + 13 + "px", left: "auto", right: "16px", width: "136px" });
+    S(".cb-bot .tiles", { top: Lt.tilesTop + "px" });
   }
   // page art
   const cvEl = $("#cb-cv"), dpr = Math.min(G.dpr, 2.5);
@@ -2935,14 +2953,14 @@ function slotHTML(kind) {
 }
 // loop r1: one atmosphere line per cosmetic card ("ไม่มีพลัง" is said once in the tab header instead of on every row)
 const SHOP_MOOD = {
-  "hat-classic": "หมวกขาวใบแรกของเชฟ", "hat-polka": "ลายจุดชมพู สดใสทั้งครัว",
+  "hat-classic": "เล่นด้วยฝีมือล้วน ๆ ไม่มีโบนัส", "hat-polka": "ลายจุดชมพู สดใสทั้งครัว",
   "plate-classic": "จานขาวเรียบ เข้ากับทุกสูตร",
   "decor-none": "ร้านโล่ง เห็นวิวบึงเต็มตา", "decor-lemon": "ต้นมะนาวเขียวสด หอมทั้งร้าน",
   "decor-painting": "ภาพบึงบัวยามเย็น แขวนกลางร้าน", "decor-stool": "เบาะเป็ดนุ่ม ๆ ให้ลูกค้านั่งรอ",
   "decor-bunting": "ธงสีสดแขวนใต้กันสาด", "decor-lotus": "บัวบานพร้อมเป็ดยางตัวน้อย", "decor-cat": "แมวกวักเหรียญมาให้", "decor-board": "ป้ายชอล์กวาดมือหน้าร้าน",
 };
 const SHOP_HEAD = {
-  hat: ["หมวก", "หมวกมีไอคอนช่วยทักษะนิดหน่อย · ใบอื่นไว้แต่งสวย"],
+  hat: ["สกิล", "สกิลเชฟช่วยเล่นนิดหน่อย · ชุดและหมวกของเชฟเปลี่ยนได้ที่ «แต่งตัวเชฟ» เท่านั้น"],
   plate: ["จาน", "จานพลังช่วยเรื่องลูกค้า · จานเรียบเป็นของเริ่มต้น"],
   decor: ["ของแต่งร้าน", "วางของแต่งในร้านให้สวย · ชิ้นที่มีโบนัสช่วยเล่นนิดหน่อย ซื้อด้วยเหรียญในเกมเท่านั้น"],
 };
@@ -2957,7 +2975,7 @@ function renderShop() {
     $("#shop-grid").scrollTop = 0; moreCue();
     return;
   }
-  const items = SHOP.filter((it) => it.kind === shopTab && (!it.img || IMG[it.img]));
+  const items = SHOP.filter((it) => it.kind === shopTab && (!it.img || IMG[it.img]) && !(it.kind === "hat" && !PERKS[it.id] && it.price)); // r8: no look-only hats here (Dress-up owns hats)
   const row = (it) => {
     const P = PERKS[it.id], t = tierOf(save, it.id), own = P ? t > 0 : owns(it.id);
     const plain = it.id === "decor-none", anyPlaced = plain && placedDecor().length > 0;
@@ -2976,16 +2994,16 @@ function renderShop() {
     else if (P && t < 3) btn = `<button class="buy up${save.coins < P.cost[t] ? " poor" : ""}" data-id="${it.id}" data-a="up">อัปขั้น ${t + 1}<small><i class="coin"></i>${P.cost[t]}</small></button>`;
     else btn = `<button class="buy on" data-id="${it.id}" data-a="none">${P ? "ขั้นสูงสุด" : plain ? "เลือกอยู่" : "ใส่อยู่"}</button>`;
     const img = it.img || it.kind === "hat" ? `<img src="${itemImg(it)}" alt="">` : `<span class="slot-empty big"><img src="${imgURL("ui/ico-empty")}" alt=""></span>`;
-    return `<div class="prow${on ? " on" : ""}">${img}<div class="pt"><b>${it.th} ${pips}</b><span class="eff">${eff}</span></div>${it.kind === "hat" ? `<button class="try-hat${(G.shopTryHat || save.hat) === it.id ? " selected" : ""}" data-try="${it.id}" aria-pressed="${(G.shopTryHat || save.hat) === it.id}">ลอง</button>` : ""}${btn}</div>`;
+    return `<div class="prow${on ? " on" : ""}">${img}<div class="pt"><b>${it.th} ${pips}</b><span class="eff">${eff}</span></div>${btn}</div>`;
   };
   const hd = SHOP_HEAD[shopTab];
   // fix1201 shop: coin shop = play coins only; two sections — looks only (no perk) first, then chef's tools (perks)
   const placed = items.filter((it) => DECOR_PERKS[it.id]), looks = items.filter((it) => !PERKS[it.id] && !DECOR_PERKS[it.id]), tools = items.filter((it) => PERKS[it.id]);
   const sec = (th) => `<div class="shop-sec"><b>${th}</b></div>`;
   $("#shop-grid").innerHTML = (hd ? `<div class="shop-sub">${hd[1]}</div>` : "") +
-    (looks.length ? sec(shopTab === "decor" ? "ร้านโล่ง · ไม่วางของแต่ง" : "แต่งอย่างเดียว · 0% โบนัส") + looks.map(row).join("") : "") +
+    (looks.length ? sec(shopTab === "decor" ? "ร้านโล่ง · ไม่วางของแต่ง" : shopTab === "hat" ? "ไม่ใช้สกิล · เล่นได้ทุกด่าน" : "แต่งอย่างเดียว · 0% โบนัส") + looks.map(row).join("") : "") +
     (placed.length ? sec("ของแต่ง + โบนัสเล็ก", `Placed decor · small bonus, shared with chef looks · now +${Math.round(bonusTotal(save) * 100)}% (max +${Math.round(BONUS_CAP * 100)}%)`) + placed.map(row).join("") : "") +
-    (tools.length ? sec("เครื่องมือเชฟ · ช่วยเล่น", "Chef's tools · small help") + tools.map(row).join("") : "") +
+    (tools.length ? sec(shopTab === "hat" ? "สกิลเชฟ · ช่วยเล่น" : "เครื่องมือเชฟ · ช่วยเล่น", "Chef's tools · small help") + tools.map(row).join("") : "") +
     `<div class="shop-note">${shopTab === "decor" ? "วางได้หลายชิ้น · โบนัสรวมสูงสุด +15% · ไม่มีของก็ได้ 3 ดาว" : "ใส่ได้หมวดละ 1 ชิ้น · อัปเกรด 3 ขั้น · ไม่มีของก็ผ่านทุกด่าน"}</div>`;
   $("#shop-grid").querySelectorAll("[data-try]").forEach(b => b.addEventListener("click", () => {
     G.shopTryHat = b.dataset.try; audio.tap(); if (!reduced()) { G.chef.hop = .45; fx("twinkle", G.chef.x, G.chef.y - duckH(G.chef) * .8, { n: 2, sp: 25 }); }
@@ -3043,7 +3061,7 @@ function fitShopTitle() {
   let fs = 20; t.style.fontSize = "";
   while (fs > 14 && t.scrollWidth > t.clientWidth + 0.5) t.style.fontSize = --fs + "px";
 }
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (G.scene === "shop") fitShopTitle(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (G.scene === "shop") fitShopTitle(); fitShopName(); });
 function layoutShopChef() {
   const ch = G.chef; if (!ch) return;
   $(".shop-panel").style.top = (G.wide ? G.st + 80 : G.st + 216) + "px";
@@ -3051,8 +3069,8 @@ function layoutShopChef() {
   ch.scale = (G.wide ? 330 : 142) / DUCK_H;
 }
 function updateShopCaption() {
-  const hat = shopItem(G.shopTryHat || save.hat);
-  $("#shop-preview-caption").innerHTML = `${save.names.chef}<small>${G.shopTryHat ? 'กำลังลอง · ' : 'ใส่อยู่ · '}${hat.th}</small><span>แตะ “ลอง” แล้วดูได้เลย</span>`;
+  const sk = shopItem(save.hat) || shopItem("hat-classic");
+  $("#shop-preview-caption").innerHTML = `${save.names.chef}<small>สกิล · ${sk.th}</small><span>ชุดและหมวกเปลี่ยนที่ «แต่งตัวเชฟ»</span>`;
 }
 SCENES.shop = {
   enter() {
@@ -3133,9 +3151,17 @@ function renderCreator() {
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 // ── v6 names: gentle first-play card + edit from the dress-the-chef screen ──
 let nameFirst = false;
+function fitShopName() { // r8: the shop name is the big chalk line — shrink (34 → 19px) until it fits one line on the board
+  const b = $("#t-th"), p = $(".logo-panel"); if (!b || !p || !p.clientWidth) return;
+  const cs = getComputedStyle(p), avail = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  let fs = 34; const min = 19; b.style.fontSize = fs + "px"; b.classList.remove("ell");
+  while (fs > min && b.scrollWidth > avail + 0.5) b.style.fontSize = --fs + "px";
+  if (b.scrollWidth > avail + 0.5) b.classList.add("ell");
+}
 function applyNames() {
   const n = save.names;
   const t = $("#t-shopname"); if (t) t.textContent = n.shop;
+  fitShopName(); requestAnimationFrame(fitShopName);
   document.querySelectorAll(".cn").forEach((e) => { e.textContent = n.chef; });
   if (G.scene === "creator") renderCreator();
 }
@@ -3365,8 +3391,8 @@ function drawDecor(c, r, layer) {
 
 // shared shop drawing: living light over the painted shop (oven fire, lamps, fairy bulbs) + decor + customer
 function shopDynamic(c) {
-  const L = G.L, room = G.wide && ["title", "shop"].includes(G.scene), B = room ? L.bgRoom : L.bgShop;
-  const O = room ? { x:B.x+B.w*.815, y:B.y+B.h*.515, r:B.w*.045 } : L.oven;
+  const L = G.L, room = G.wide && ["title", "shop"].includes(G.scene), B = room ? L.bgRoom : shopR();
+  const O = room ? { x:B.x+B.w*.815, y:B.y+B.h*.515, r:B.w*.045 } : titleFrame() ? L.ovenT : L.oven;
   if (room) {
     c.save(); c.globalCompositeOperation = "lighter";
     drawGlow(c, O.x, O.y, O.r * 1.5, reduced() ? .22 : .22 + Math.sin(G.t * 2.1) * .035, "236,150,90"); c.restore();
@@ -3538,11 +3564,11 @@ function updateAmbient(dt) {
   G.ambientT = (G.ambientT || 0) - dt;
   if (G.ambientT > 0) return;
   G.ambientT = 1.3;
-  const room = G.wide && ["title", "shop"].includes(G.scene), B = room ? G.L.bgRoom : G.L.bgShop;
+  const room = G.wide && ["title", "shop"].includes(G.scene), B = room ? G.L.bgRoom : shopR();
   const x = room ? B.x + B.w * .23 : B.toX(220), y = room ? B.y + B.h * .43 : B.toY(470);
   if (["title", "shop", "order"].includes(G.scene)) {
     emit("dust", x + Math.sin(G.t) * 45, y + Math.cos(G.t * .7) * 60, { vx:4, vy:-5, max:4, size:.65, col:"#fff1c5" });
-    const O = room ? {x:B.x+B.w*.815,y:B.y+B.h*.47} : G.L.oven;
+    const O = room ? {x:B.x+B.w*.815,y:B.y+B.h*.47} : titleFrame() ? G.L.ovenT : G.L.oven;
     fx("steam", O.x, O.y, {size:.55,alpha:.23});
   }
   if (["slice", "serve"].includes(G.scene) && G.pizza?.bake > .65) fx("steam", G.L.px, G.L.py - 25, { size:.55, alpha:.3 });
@@ -3585,7 +3611,10 @@ function render() {
   if (sc === "title") {
     shopDynamic(ctx);
     drawCounterLayer();
-    drawDecor(ctx, G.L.bgShop, "front");
+    drawDecor(ctx, shopR(), "front");
+    if (G.chef && !G.wide) { const c = ctx, x = G.chef.x, y = G.chef.y - 2; c.save(); c.translate(x, y); c.scale(1, 0.2); // r8: firmer contact shadow on the stone floor
+      const gr = c.createRadialGradient(0, 0, 0, 0, 0, 46); gr.addColorStop(0, "rgba(70,34,18,.34)"); gr.addColorStop(0.6, "rgba(70,34,18,.16)"); gr.addColorStop(1, "rgba(70,34,18,0)");
+      c.fillStyle = gr; c.beginPath(); c.arc(0, 0, 46, 0, Math.PI * 2); c.fill(); c.restore(); }
     drawDuckS(ctx, G.chef);
   } else if (sc === "order" || sc === "serve") {
     // Fix v3: no bg-shop-front occlusion here — the customer stands in front of the counter, fully visible.
@@ -3738,7 +3767,7 @@ function wireUI() {
     if (["title", "cookbook", "dayend"].includes(G.scene)) { G.shopBack = G.scene; goto("shop"); return; }
     // mid-level: a small tip under the pill (never over the card), the shop opens after the level
     let t = $("#coin-tip"); if (!t) { t = document.createElement("div"); t.id = "coin-tip"; $("#hud").appendChild(t); }
-    t.textContent = `มี ${save.coins} เหรียญ · ไปร้านเครื่องมือได้หลังจบด่าน`; t.classList.remove("hide"); animIn(t);
+    t.textContent = `มี ${save.coins} เหรียญ · ไปหน้าสกิลเชฟได้หลังจบด่าน`; t.classList.remove("hide"); animIn(t);
     clearTimeout(t._h); t._h = setTimeout(() => t.classList.add("hide"), 1800);
   });
   wireBtn("#btn-shop-t", () => { G.shopBack = "title"; goto("shop"); });
