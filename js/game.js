@@ -1,19 +1,19 @@
-import { unglue } from "./textfix.js?v=20261211r8";
-import { PondAI } from "./pond-ai.js?v=20261211r8";
-import { createBrain, criticMarkup } from "./pond-ai-ui.js?v=20261211r8";
-import { GAME_TITLE, TAGLINE_TH, TAGLINE_EN, VERSION, STORAGE_KEY, PAL, CHEF, STEPS, INSTR, WEIGHTS, BAKE, BG } from "./config.js?v=20261211r8";
-import { REWARDS, TOPPINGS, TOP_ORDER, TOP_PITCH, RECIPES, CUSTOMERS, REQ_PENALTY, reqText, dayDef, dayOrders, DAY_COUNT, SHOP, SHOP_RENAME, DECOR_POS, difficulty, CORNERS, buildOrder, helloLine, LOOKS, LOOK_TABS, LOOK_DEFAULT, SKINS, CHEF_ON_PLATE, CHEF_SPR, SPECIALS, GUESTS, custDef } from "./content.js?v=20261211r8";
-import { BOOK, PAGES, ZONES, ZONE_RECT, SHELF } from "./levels/book01.js?v=20261211r8";
-import { PERKS, DECOR_PERKS, LOOK_PERKS, DECOR_TOTAL_CAP, BONUS_CAP, bonusTotal, decorTotal, decorLine, lookLine, getPerkFrom, tierOf, perkLine, STAT_ICON } from "./perks.js?v=20261211r8";
-import { questState, questEvent, questText, progressOf, allDone, REWARD, dateStr } from "./quests.js?v=20261211r8";
-import { fx, fxInit, fxUpdate, fxDraw, fxCount, fxReduced, fxQuality, fxClear, FX_MAX } from "./fx.js?v=20261211r8";
-import { prepareTiers, composite } from "./cookbook.js?v=20261211r8";
-import { getStorePrice, restorePurchases, parentalGate, TIPS } from "./store.js?v=20261211r8";
-import { clamp, lerp, TAU, easeOutBack, easeInOutCubic, rng, spring, makeCanvas, rgba } from "./util.js?v=20261211r8";
-import { renderPizza, drawFire, drawGlow, drawPeel, drawPlate, drawHeart, drawSparkle, drawRays, drawDuckSprite, hatRise, drawToppingSprite, coverRect, ell, circ, rr } from "./art.js?v=20261211r8";
-import { IMG, BOWL, preload, imgURL, loadLazy } from "./assets.js?v=20261211r8";
-import { Audio } from "./audio.js?v=20261211r8";
-import { track, events as playLog, exportJSON as playLogJSON, clearEvents as clearPlayLog } from "./analytics.js?v=20261211r8";
+import { unglue } from "./textfix.js?v=20261211r9";
+import { PondAI } from "./pond-ai.js?v=20261211r9";
+import { createBrain, criticMarkup } from "./pond-ai-ui.js?v=20261211r9";
+import { GAME_TITLE, TAGLINE_TH, TAGLINE_EN, VERSION, STORAGE_KEY, PAL, CHEF, STEPS, INSTR, WEIGHTS, BAKE, BG } from "./config.js?v=20261211r9";
+import { REWARDS, TOPPINGS, TOP_ORDER, TOP_PITCH, RECIPES, CUSTOMERS, REQ_PENALTY, reqText, dayDef, dayOrders, DAY_COUNT, SHOP, SHOP_RENAME, DECOR_POS, difficulty, CORNERS, buildOrder, helloLine, LOOKS, LOOK_TABS, LOOK_DEFAULT, SKINS, CHEF_ON_PLATE, CHEF_SPR, SPECIALS, GUESTS, custDef } from "./content.js?v=20261211r9";
+import { BOOK, PAGES, ZONES, ZONE_RECT, SHELF } from "./levels/book01.js?v=20261211r9";
+import { PERKS, DECOR_PERKS, LOOK_PERKS, DECOR_TOTAL_CAP, BONUS_CAP, bonusTotal, decorTotal, decorLine, lookLine, getPerkFrom, tierOf, perkLine, STAT_ICON } from "./perks.js?v=20261211r9";
+import { questState, questEvent, questText, progressOf, allDone, REWARD, dateStr } from "./quests.js?v=20261211r9";
+import { fx, fxInit, fxUpdate, fxDraw, fxCount, fxReduced, fxQuality, fxClear, FX_MAX } from "./fx.js?v=20261211r9";
+import { prepareTiers, composite } from "./cookbook.js?v=20261211r9";
+import { getStorePrice, restorePurchases, parentalGate, TIPS } from "./store.js?v=20261211r9";
+import { clamp, lerp, TAU, easeOutBack, easeInOutCubic, rng, spring, makeCanvas, rgba } from "./util.js?v=20261211r9";
+import { renderPizza, drawFire, drawGlow, drawPeel, drawPlate, drawHeart, drawSparkle, drawRays, drawDuckSprite, hatRise, drawToppingSprite, coverRect, ell, circ, rr } from "./art.js?v=20261211r9";
+import { IMG, BOWL, preload, imgURL, loadLazy } from "./assets.js?v=20261211r9";
+import { Audio } from "./audio.js?v=20261211r9";
+import { track, events as playLog, exportJSON as playLogJSON, clearEvents as clearPlayLog } from "./analytics.js?v=20261211r9";
 
 const $ = (s) => document.querySelector(s);
 const cv = $("#cv");
@@ -2675,8 +2675,8 @@ function renderCookbook(anim) {
   h += `<div class="cb-selected-recipe" style="top:${B+66}px"><span>พิซซ่า${rec.th}</span><div>${Object.entries(rec.need).map(([t,n])=>`<span class="cb-ingredient"><img src="${G.toppingIcons[t]}" alt="">${TOPPINGS[t].th} ×${n}</span>`).join("") || '<span class="cb-ingredient">แป้ง · ซอส · ชีส</span>'}</div></div>`;
   h += `<button id="cb-play" class="btn plank cb-play" style="top:${B+150}px">เล่นด่าน ${selected}</button>`;
   // tile bar (icon set C)
-  const tile = (id, img, th, en, hot) => `<button class="tile${hot ? " hot" : ""}" id="${id}"><img src="${["tile-dress","tile-names"].includes(img) ? `assets/img/ui/${img}.webp` : UI(img)}" alt=""><b>${th}</b><small>${en}</small>${id === "t-daily" ? questBadge() : ""}</button>`;
-  h += `<div class="tiles" style="top:${Lt.tilesTop}px">${tile("t-dress", "tile-dress", "แต่งตัวเชฟ", "")}${tile("t-tools", "tile-tools", "สกิลเชฟ", "Skills & tools")}${tile("t-ducks", "tile-ducks", "สมุดลูกค้า", "Customers")}${tile("t-names", "tile-names", "ตั้งชื่อ", "")}</div>`;
+  const tile = (id, img, th, en, hot) => `<button class="tile${hot ? " hot" : ""}" id="${id}"><img src="${["tile-dress","tile-names","tile-rank"].includes(img) ? `assets/img/ui/${img}.webp?v=20261211r9` : UI(img)}" alt=""><b>${th}</b><small>${en}</small>${id === "t-daily" ? questBadge() : ""}</button>`;
+  h += `<div class="tiles" style="top:${Lt.tilesTop}px">${tile("t-dress", "tile-dress", "แต่งตัวเชฟ", "")}${tile("t-tools", "tile-tools", "สกิลเชฟ", "Skills & tools")}${tile("t-ducks", "tile-ducks", "สมุดลูกค้า", "Customers")}${tile("t-rank", "tile-rank", "อันดับ", "Rankings")}</div>`;
   h += `<div class="cb-foot" style="top:${Lt.tilesTop + 92}px">${curN ? `ด่านที่เล่นอยู่: ด่าน ${curN} · ${LV(curN).th}` : "ผ่านครบทุกด่านแล้ว"} · หน้า ${page}/4</div></div>`;
   el.innerHTML = h;
   { // r7: the page arrows sit under the book (not inside the right-hand column); the title centres on the page
@@ -2711,7 +2711,7 @@ function renderCookbook(anim) {
   const W = (id, fn) => wireBtn(id, fn);
   W("#cb-back", () => goto("title")); W("#cb-cog", () => openSettings()); W("#cb-tasks", () => openQuests());
   W("#cb-play", () => { if (selected > unlockedDay()) { toast("ผ่านด่านก่อนหน้าก่อนนะ", "", "warn"); return; } openIntro(selected); });
-  W("#t-dress", () => { G.creatorBack = "cookbook"; goto("creator"); }); W("#t-names", () => openNameCard(false));
+  W("#t-dress", () => { G.creatorBack = "cookbook"; goto("creator"); }); W("#t-rank", () => openRankings());
   W("#t-tools", () => { G.shopBack = "cookbook"; goto("shop"); }); W("#t-ducks", () => { G.albumBack = "cookbook"; goto("album"); });
   W("#cb-head", () => openShelf());
   W("#cb-prev", () => { if (G.cbPage > 1) { G.cbPage--; audio.whoosh(); renderCookbook(); } });
@@ -3164,6 +3164,7 @@ function applyNames() {
   fitShopName(); requestAnimationFrame(fitShopName);
   document.querySelectorAll(".cn").forEach((e) => { e.textContent = n.chef; });
   if (G.scene === "creator") renderCreator();
+  syncSettingsNames(); if (!$("#rankings").classList.contains("hide")) renderRankings();
 }
 function openNameCard(first) {
   nameFirst = !!first;
@@ -3731,12 +3732,112 @@ function openSettings() {
   document.body.classList.add("set-open"); $(".set-panel").scrollTop = 0; // loop r1: full scrim, HUD hidden behind it
   show("#btn-tomap", G.scene !== "cookbook");
   $("#set-rm").checked = !!save.reduceMotion;
+  syncSettingsNames(true);
   if (!$("#set-tips").dataset.on) { $("#set-tips").innerHTML = tipJarHTML(); wireTips($("#set-tips")); $("#set-tips").dataset.on = 1; }
   audio.fireStop();
 }
 function closeSettings() {
   show("#settings", false); G.paused = false; document.body.classList.remove("set-open");
   if (G.scene === "oven" && G.ov && G.ov.phase === "bake") audio.fireStart();
+}
+// ── r9: chef & shop name inside Settings (live save) ──
+function syncSettingsNames(force) {
+  const c = $("#set-chef"), sh = $("#set-shop"); if (!c) return;
+  if (force || document.activeElement !== c) c.value = save.names.chef;
+  if (force || document.activeElement !== sh) sh.value = save.names.shop;
+  if (force) { $("#set-name-err").textContent = ""; c.classList.remove("bad"); sh.classList.remove("bad"); }
+}
+function wireSettingsNames() {
+  [["#set-chef", "chef"], ["#set-shop", "shop"]].forEach(([id, k]) => {
+    const el = $(id);
+    el.addEventListener("pointerdown", (e) => e.stopPropagation());
+    el.addEventListener("keydown", (e) => { e.stopPropagation(); if (e.key === "Enter") el.blur(); });
+    el.addEventListener("input", () => {
+      const r = checkName(k, el.value), err = $("#set-name-err");
+      el.classList.toggle("bad", !r.ok);
+      if (!r.ok) { err.textContent = (k === "chef" ? "ชื่อเชฟ: " : "ชื่อร้าน: ") + r.err; return; }
+      err.textContent = ""; if (save.names[k] === r.name) return;
+      save.names[k] = r.name; save.names.asked = true; persist(); applyNames();
+    });
+    el.addEventListener("blur", () => { el.classList.remove("bad"); el.value = save.names[k]; $("#set-name-err").textContent = ""; });
+  });
+}
+// ── r9: Rankings · ลีกเชฟริมบึง (Duckling Sort leaderboard structure). Fully offline: rivals are fixed in-game chefs,
+// the player's score comes only from this device's save + local play log. score = stars×40 + levels×25 + pizzas×5 + coins÷10
+const RK_RIVALS = [ // [chef, shop, avatar, levels, stars, pizzas, coins, activity 0..1]
+  ["เชฟมะลิ", "ร้านเตาฟืนบัวหลวง", "rosie", 20, 58, 96, 1400, .9], ["Chef Momo", "Momo's Crust", "momo", 19, 52, 84, 900, .75],
+  ["เชฟข้าวปั้น", "ร้านชีสยืดริมน้ำ", "bobby", 17, 46, 72, 700, .6], ["Chef Plum", "Plum and Basil", "plum", 15, 40, 63, 520, .8],
+  ["เชฟน้ำผึ้ง", "ร้านพิซซ่าใต้ต้นไทร", "sunny", 13, 34, 54, 450, .5], ["Chef Clover", "Clover Kitchen", "clover", 11, 28, 46, 380, .65],
+  ["เชฟถั่วแระ", "ร้านแป้งบางกรอบ", "avocado", 9, 23, 38, 300, .45], ["Chef Biscuit", "Biscuit Slice", "biscuit", 7, 17, 29, 240, .7],
+  ["เชฟบัวลอย", "ร้านเตาอิฐบ้านสวน", "berry", 5, 12, 21, 160, .4], ["Chef Puddle", "Puddle Pies", "puddle", 4, 9, 15, 120, .55],
+  ["เชฟเมฆ", "ร้านขนมปังเมฆ", "snowy", 2, 5, 8, 60, .35], ["Chef Bubble", "Bubble Bakes", "bubble", 1, 2, 4, 30, .3],
+];
+const rkScore = (o) => o.stars * 40 + o.levels * 25 + o.pizzas * 5 + Math.floor(o.coins / 10);
+const rkHash = (str) => { let h = 2166136261; for (const ch of str) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
+function rkPeriodStart(p) { const d = new Date(); d.setHours(0, 0, 0, 0); if (p === "week") d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.getTime(); }
+function rkPlayer(p) {
+  if (p === "all") return { levels: Object.entries(save.days).filter(([k, v]) => +k <= DAY_COUNT && v >= 1).length, stars: totalStars(), pizzas: save.served | 0, coins: Math.max(0, save.coins | 0) };
+  const t0 = rkPeriodStart(p), o = { levels: 0, stars: 0, pizzas: 0, coins: 0 };
+  for (const e of playLog()) { if (!(e.t >= t0)) continue;
+    if (e.e === "level_complete") { o.levels++; o.stars += e.stars | 0; o.coins += Math.max(0, e.coins | 0); }
+    else if (e.e === "order_result") o.pizzas++; }
+  return o;
+}
+function rkRival(r, p) {
+  if (p === "all") return { levels: r[3], stars: r[4], pizzas: r[5], coins: r[6] };
+  const key = p === "day" ? dateStr() : "w" + rkPeriodStart("week"), x = rkHash(r[0] + key), act = r[7];
+  const plays = Math.round((p === "day" ? 4 : 15) * act * (0.35 + 0.9 * x));
+  return { levels: plays, stars: Math.round(plays * (1.6 + act)), pizzas: plays * 4 + Math.round(x * 3), coins: plays * Math.round(38 + 30 * act) };
+}
+let rkTab = "all";
+const RK_MEDAL = { 1: ["#F2C45A", "#C9962E", "#D9564A"], 2: ["#E4E2DA", "#A9A69B", "#6F9BC4"], 3: ["#E3A672", "#B07040", "#7FA36A"] };
+const rkMedal = (n) => { const [f, s, rb] = RK_MEDAL[n]; return `<svg viewBox="0 0 40 44" width="34" height="38" aria-hidden="true"><path d="M12 2h7l3 12h-7zM28 2h-7l-3 12h7z" fill="${rb}" stroke="#6B3E2A" stroke-width="1.6" stroke-linejoin="round"/><circle cx="20" cy="27" r="13" fill="${f}" stroke="#6B3E2A" stroke-width="2"/><circle cx="20" cy="27" r="9" fill="none" stroke="${s}" stroke-width="1.6"/><text x="20" y="32" text-anchor="middle" font-size="13" fill="#5A3A2E" font-family="KabKab Rounded, sans-serif">${n}</text></svg>`; };
+const RK_ICO = {
+  flag: '<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 18V3" stroke="#6B3E2A" stroke-width="1.8" stroke-linecap="round"/><path d="M5.6 3.5h10l-2.6 3.6 2.6 3.6h-10z" fill="#E98A7B" stroke="#6B3E2A" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+  pizza: '<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M3 4.5Q10 1.5 17 4.5L10 18.5z" fill="#F7D488" stroke="#6B3E2A" stroke-width="1.4" stroke-linejoin="round"/><path d="M3 4.5Q10 1.5 17 4.5l-.9 1.9Q10 3.8 3.9 6.4z" fill="#D9A15E"/><circle cx="9" cy="8" r="1.5" fill="#D9564A"/><circle cx="12" cy="11" r="1.3" fill="#D9564A"/><circle cx="10" cy="13.8" r="1" fill="#7FA36A"/></svg>',
+  crown: '<svg viewBox="0 0 24 18" width="20" height="15" aria-hidden="true"><path d="M2 15 3.5 4l5 5L12 2l3.5 7 5-5L22 15z" fill="#F2C45A" stroke="#6B3E2A" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+};
+const rkIco = (k) => k === "star" ? `<img src="${UI("ui-star")}" alt="">` : k === "coin" ? `<img src="${UI("ui-coin")}" alt="">` : RK_ICO[k];
+const fmtN = (n) => Number(n).toLocaleString("en-US");
+function rkBoard(p) {
+  const rows = RK_RIVALS.map((r, i) => { const o = rkRival(r, p); return { i, chef: r[0], shop: r[1], av: imgURL("album/" + r[2]), ...o, score: rkScore(o) }; });
+  const me = rkPlayer(p), mine = { me: true, chef: save.names.chef, shop: save.names.shop, av: chefHeadURL(), ...me, score: rkScore(me) };
+  rows.push(mine); rows.sort((a, b) => b.score - a.score || (a.me ? -1 : b.me ? 1 : a.i - b.i));
+  rows.forEach((r, k) => { r.rank = k + 1; });
+  return { rows, mine };
+}
+function renderRankings() {
+  const { rows, mine } = rkBoard(rkTab), pl = { all: "", day: "วันนี้", week: "สัปดาห์นี้" }[rkTab];
+  document.querySelectorAll(".rk-tabs button").forEach((b) => { const on = b.dataset.p === rkTab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+  const ahead = rows[mine.rank - 2];
+  const chase = mine.rank === 1 ? `${RK_ICO.crown}<span>คุณอยู่อันดับ 1 ของบึงแล้ว!</span>`
+    : `${rkIco("star")}<span>ตามหลังอันดับ ${ahead.rank} (<span class="rk-nw">${esc(ahead.chef)}</span>) อยู่ <b>${fmtN(ahead.score - mine.score + (ahead.score === mine.score ? 1 : 0))}</b> คะแนน</span>`;
+  $("#rk-me").innerHTML = `<div class="rk-me-top"><span class="rk-pic"><img src="${mine.av}" alt=""></span>
+    <span class="rk-who"><b>${esc(mine.chef)}</b><span class="rk-shop">${esc(mine.shop)}</span><em>ลีกเชฟริมบึง${pl ? " · " + pl : ""}</em></span>
+    <span class="rk-pos"><b>#${mine.rank}</b><span class="rk-sc"><img src="assets/img/ui/tile-rank.webp?v=20261211r9" alt="">${fmtN(mine.score)}</span></span></div>
+    <div class="rk-stats"><span>${rkIco("star")}<b>${fmtN(mine.stars)}</b><small>ดาวรวม</small></span><span>${rkIco("pizza")}<b>${fmtN(mine.pizzas)}</b><small>พิซซ่าที่อบ</small></span><span>${rkIco("coin")}<b>${fmtN(mine.coins)}</b><small>เหรียญสะสม</small></span></div>
+    <div class="rk-chase">${chase}</div>`;
+  const row = (r) => `<div class="rk-row${r.me ? " me" : ""}${r.rank <= 3 ? " top" + r.rank : ""}"><span class="rk-n">${r.rank <= 3 ? rkMedal(r.rank) : r.rank}</span>
+    <span class="rk-av${r.me ? " chef" : ""}"><img src="${r.av}" alt=""></span>
+    <span class="rk-nm"><b>${esc(r.chef)}${r.me ? '<i class="rk-you">คุณ</i>' : ""}</b><span class="rk-shop">${esc(r.shop)}</span>
+      <span class="rk-mini"><span>${rkIco("flag")}${r.levels}</span><span>${rkIco("star")}${r.stars}</span><span>${rkIco("pizza")}${r.pizzas}</span></span></span>
+    <span class="rk-pill">${fmtN(r.score)}</span></div>`;
+  let h = rows.slice(0, 10).map(row).join("");
+  if (mine.rank > 10) h += `<div class="rk-gap" aria-hidden="true">· · ·</div>` + row(mine);
+  const list = $("#rk-list"); list.innerHTML = h;
+  $("#rk-foot").textContent = (rkTab === "all" ? "" : "นับจากการเล่นในเครื่องนี้" + (rkTab === "day" ? "วันนี้" : "ตั้งแต่วันจันทร์") + " · ") + "คะแนน = ดาว×40 + ด่าน×25 + พิซซ่า×5 + เหรียญ÷10";
+  list.scrollTop = 0; // the board always opens at #1 (the player card above already shows their rank)
+}
+function openRankings() {
+  rkTab = "all"; show("#rankings"); renderRankings(); animIn($("#rankings .rk-panel"));
+  G.paused = true; document.body.classList.add("set-open"); track("rankings_view", {});
+}
+function closeRankings() { show("#rankings", false); G.paused = false; if ($("#settings").classList.contains("hide")) document.body.classList.remove("set-open"); }
+function wireRankings() {
+  wireBtn("#rk-x", closeRankings); wireBtn("#rk-ok", closeRankings);
+  document.querySelectorAll(".rk-tabs button").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); if (rkTab === b.dataset.p) return; audio.tap(); buzz(5); rkTab = b.dataset.p;
+    const l = $("#rk-list"); l.classList.remove("swap"); void l.offsetWidth; renderRankings(); l.classList.add("swap"); }));
+  $("#rankings").addEventListener("pointerdown", (e) => { if (e.target.id === "rankings") closeRankings(); });
 }
 function leaveTo(scene) { if (STEP_SCENES.includes(G.scene) || G.scene === "order") track("quit_step", { step: G.scene, level: G.day && G.day.n }); closeSettings(); audio.fireStop(); show("#sharebox", false); G.mini = null; goto(scene); }
 function afterLevel(n) {
@@ -3774,7 +3875,7 @@ function wireUI() {
   // v5c creator + customer book
   wireBtn("#btn-creator-t", () => { G.creatorBack = "title"; goto("creator"); });
   wireBtn("#btn-album-t", () => { G.albumBack = "title"; goto("album"); });
-  wireBtn("#t-th", () => openNameCard(false)); wireBtn("#btn-names-t", () => openNameCard(false));
+  wireBtn("#t-th", () => openNameCard(false)); wireBtn("#btn-rank-t", () => openRankings()); wireRankings(); wireSettingsNames();
   // polish-1202: dress-up from the shop = the chef portrait in the loadout (#lo-chef)
   wireBtn("#cr-back", () => creatorBack());
   wireBtn("#btn-nm-ok", nameCardOk); wireBtn("#btn-nm-def", nameCardDefault);
