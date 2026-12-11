@@ -1,0 +1,16 @@
+{
+  "name": "Pond Oven — ร้านพิซซ่าริมบึง ของเพื่อน ๆ เป็ด",
+  "short_name": "Pond Oven",
+  "description": "แต่งตัวเชฟของคุณ แล้วอบพิซซ่าให้ลูกค้าเป็ดริมบึง · Dress your chef and bake pizzas for the ducks by the pond.",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF3DC",
+  "theme_color": "#D18B72",
+  "icons": [
+    { "src": "assets/meta/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/meta/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
