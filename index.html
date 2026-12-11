@@ -11,8 +11,8 @@
 <meta name="description" content="Pond Oven — ร้านพิซซ่าริมบึง ของเพื่อน ๆ เป็ด เกมทำพิซซ่าน่ารัก ๆ บนมือถือ · Dress your chef and bake pizzas for the ducks by the pond.">
 <title>Pond Oven — เกมทำพิซซ่าริมบึงของเพื่อน ๆ เป็ด | Cozy Pizza Game</title>
 <link rel="canonical" href="https://natlada-haus.github.io/pond-oven-v2/">
-<link rel="manifest" href="manifest.json?v=20261211r9">
-<link rel="icon" href="favicon.ico?v=20261211r9" sizes="any">
+<link rel="manifest" href="manifest.json?v=20261211r10">
+<link rel="icon" href="favicon.ico?v=20261211r10" sizes="any">
 <link rel="apple-touch-icon" href="assets/meta/icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/meta/icon-192.png">
 <meta property="og:type" content="website">
@@ -31,8 +31,8 @@
 <meta name="twitter:description" content="เกมทำพิซซ่าน่ารัก ๆ ให้ลูกค้าเป็ดริมบึง · Dress your chef and bake pizzas for the ducks by the pond.">
 <meta name="twitter:image" content="https://natlada-haus.github.io/pond-oven-v2/assets/meta/og-1200x630.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Pond Oven","alternateName":"ร้านพิซซ่าริมบึง ของเพื่อน ๆ เป็ด","url":"https://natlada-haus.github.io/pond-oven-v2/","image":"https://natlada-haus.github.io/pond-oven-v2/assets/meta/og-1200x630.jpg","description":"เกมทำพิซซ่าน่ารัก ๆ ให้ลูกค้าเป็ดริมบึง แผ่แป้ง ทาซอส ขูดชีส อบ หั่น แล้วเสิร์ฟให้ลูกค้าเป็ด 20 ด่านในตำราเล่ม 1","inLanguage":["th","en"],"genre":["Casual","Cooking"],"gamePlatform":["Web browser","iOS Safari","Android Chrome"],"applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer"}</script>
-<link rel="preload" href="assets/fonts/KabKabRounded-Regular.woff2?v=20261211r9" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=20261211r9">
+<link rel="preload" href="assets/fonts/KabKabRounded-Regular.woff2?v=20261211r10" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=20261211r10">
 </head>
 <body>
 <noscript>เปิด JavaScript เพื่ออบพิซซ่าให้เพื่อนเป็ด · Please enable JavaScript to play Pond Oven.</noscript>
@@ -89,10 +89,10 @@
       <svg id="ico-snd" viewBox="0 0 24 24" width="26" height="26"><path fill="#6B3E2A" d="M4 9h4l5-4v14l-5-4H4z"/><path id="snd-waves" fill="none" stroke="#6B3E2A" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path id="snd-x" fill="none" stroke="#C8432F" stroke-width="2.4" stroke-linecap="round" d="M16 9l5 6M21 9l-5 6" style="display:none"/></svg>
     </button>
     <div class="tiles t-tiles">
-      <button class="tile" id="btn-creator-t"><img src="assets/img/ui/tile-dress.webp?v=20261211r9" alt=""><b>แต่งตัวเชฟ</b><small>Dress up</small></button>
+      <button class="tile" id="btn-creator-t"><img src="assets/img/ui/tile-dress.webp?v=20261211r10" alt=""><b>แต่งตัวเชฟ</b><small>Dress up</small></button>
       <button class="tile" id="btn-shop-t"><img src="assets/img/ui/tile-tools.webp" alt=""><b>สกิลเชฟ</b><small>Skills</small></button>
       <button class="tile" id="btn-album-t"><img src="assets/img/ui/tile-ducks.webp" alt=""><b>สมุดลูกค้า</b><small>Customers</small></button>
-      <button class="tile" id="btn-rank-t"><img src="assets/img/ui/tile-rank.webp?v=20261211r9" alt=""><b>อันดับ</b><small>Rankings</small></button>
+      <button class="tile" id="btn-rank-t"><img src="assets/img/ui/tile-rank.webp?v=20261211r10" alt=""><b>อันดับ</b><small>Rankings</small></button>
     </div>
     <div id="chef-say" class="hide"><b class="cn">เชฟปิ๊ง</b><span id="chef-th"></span><small id="chef-en"></small></div>
   </div>
@@ -265,7 +265,7 @@
 
 <!-- r9: Rankings (Duckling Sort leaderboard structure, Pond Oven parchment look). 100% on-device: the pond league rivals are fixed in-game chefs -->
 <div id="rankings" class="modal hide"><div class="rk-panel" role="dialog" aria-modal="true" aria-labelledby="rk-title">
-  <div class="rk-head"><img class="rk-tro" src="assets/img/ui/tile-rank.webp?v=20261211r9" alt=""><div class="rk-ht"><b id="rk-title">อันดับ</b><small>ใครอบพิซซ่าเก่งและร้านดังที่สุด</small></div>
+  <div class="rk-head"><img class="rk-tro" src="assets/img/ui/tile-rank.webp?v=20261211r10" alt=""><div class="rk-ht"><b id="rk-title">อันดับ</b><small>ใครอบพิซซ่าเก่งและร้านดังที่สุด</small></div>
     <button id="rk-x" class="set-x rk-x" aria-label="ปิด · Close"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6 6 18" stroke="#6B3E2A" stroke-width="3" stroke-linecap="round"/></svg></button></div>
   <div class="rk-tabs" role="tablist"><button role="tab" data-p="all" class="on">ตลอดกาล</button><button role="tab" data-p="day">วันนี้</button><button role="tab" data-p="week">สัปดาห์</button></div>
   <div class="rk-me" id="rk-me"></div>
@@ -367,10 +367,25 @@
   <button id="ul-restore" class="tut-link">เคยซื้อแล้ว? กู้การซื้อคืน</button>
 </div></div>
 
-<div id="loading"><div class="ld-card"><div class="ld-duck"></div><div class="ld-th">Pond Oven · กำลังอุ่นเตา…</div><small>Warming up the oven…</small><div class="ld-bar"><i id="load-fill"></i></div></div></div>
+<div id="loading"><div class="ld-card"><svg class="ld-pizza" viewBox="0 0 72 72" width="64" height="64" aria-hidden="true">
+  <g class="ldp-slice" stroke="#6B3E2A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M12 21 Q36 9 60 21 L37.5 64 Q36 66.5 34.5 64 Z" fill="#FFD36E"/>
+    <path d="M14.5 26 Q17 33 19.5 31 Q21 37 24 34.5 L22.4 41.6 Q24.6 46 26.6 41 L36 58 L46.4 38.6 Q48.6 43 50.6 37.4 L49.6 33 Q53 35 55 29 L57.6 26" fill="none" stroke="#E9A93C" stroke-width="1.6"/>
+    <path d="M9.5 20.5 Q36 6 62.5 20.5 Q63.6 25.6 59 26.4 Q36 15.4 13 26.4 Q8.4 25.6 9.5 20.5 Z" fill="#E8A35C"/>
+    <path d="M18 18.6 Q22 17 24 17.6 M40 14.2 Q44 14.4 46 15.4" stroke="#F6CE93" stroke-width="1.6" fill="none"/>
+    <circle cx="24.5" cy="31" r="4.2" fill="#D9573F"/><circle cx="47.5" cy="30" r="3.8" fill="#D9573F"/><circle cx="38" cy="50" r="3.2" fill="#D9573F"/>
+    <path d="M29 44 Q31.5 38.5 37 39 Q34.5 44.5 29 44 Z" fill="#6FA85A" stroke-width="1.8"/>
+    <path d="M30 43 L35.5 39.8" stroke="#3E7340" stroke-width="1.1"/>
+  </g>
+  <g class="ldp-face">
+    <circle cx="31" cy="36.5" r="1.7" fill="#4A2A1E"/><circle cx="41" cy="36.5" r="1.7" fill="#4A2A1E"/>
+    <path d="M33.6 39.6 Q36 41.8 38.4 39.6" stroke="#4A2A1E" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="28" cy="40" rx="2.2" ry="1.3" fill="#F49286" opacity=".75"/><ellipse cx="44" cy="40" rx="2.2" ry="1.3" fill="#F49286" opacity=".75"/>
+  </g>
+</svg><div class="ld-th">Pond Oven</div><div class="ld-sub">กำลังอุ่นเตาพิซซ่า...</div><div class="ld-bar"><i id="load-fill"></i></div></div></div>
 
 <div id="rotate" class="hide"><div class="rot-card"><div class="rot-ico"></div><div>กรุณาหมุนจอเป็นแนวตั้งนะ</div><small>Please rotate to portrait</small></div></div>
 
-<script type="module" src="js/main.js?v=20261211r9"></script>
+<script type="module" src="js/main.js?v=20261211r10"></script>
 </body>
 </html>

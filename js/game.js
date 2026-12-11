@@ -1,19 +1,19 @@
-import { unglue } from "./textfix.js?v=20261211r9";
-import { PondAI } from "./pond-ai.js?v=20261211r9";
-import { createBrain, criticMarkup } from "./pond-ai-ui.js?v=20261211r9";
-import { GAME_TITLE, TAGLINE_TH, TAGLINE_EN, VERSION, STORAGE_KEY, PAL, CHEF, STEPS, INSTR, WEIGHTS, BAKE, BG } from "./config.js?v=20261211r9";
-import { REWARDS, TOPPINGS, TOP_ORDER, TOP_PITCH, RECIPES, CUSTOMERS, REQ_PENALTY, reqText, dayDef, dayOrders, DAY_COUNT, SHOP, SHOP_RENAME, DECOR_POS, difficulty, CORNERS, buildOrder, helloLine, LOOKS, LOOK_TABS, LOOK_DEFAULT, SKINS, CHEF_ON_PLATE, CHEF_SPR, SPECIALS, GUESTS, custDef } from "./content.js?v=20261211r9";
-import { BOOK, PAGES, ZONES, ZONE_RECT, SHELF } from "./levels/book01.js?v=20261211r9";
-import { PERKS, DECOR_PERKS, LOOK_PERKS, DECOR_TOTAL_CAP, BONUS_CAP, bonusTotal, decorTotal, decorLine, lookLine, getPerkFrom, tierOf, perkLine, STAT_ICON } from "./perks.js?v=20261211r9";
-import { questState, questEvent, questText, progressOf, allDone, REWARD, dateStr } from "./quests.js?v=20261211r9";
-import { fx, fxInit, fxUpdate, fxDraw, fxCount, fxReduced, fxQuality, fxClear, FX_MAX } from "./fx.js?v=20261211r9";
-import { prepareTiers, composite } from "./cookbook.js?v=20261211r9";
-import { getStorePrice, restorePurchases, parentalGate, TIPS } from "./store.js?v=20261211r9";
-import { clamp, lerp, TAU, easeOutBack, easeInOutCubic, rng, spring, makeCanvas, rgba } from "./util.js?v=20261211r9";
-import { renderPizza, drawFire, drawGlow, drawPeel, drawPlate, drawHeart, drawSparkle, drawRays, drawDuckSprite, hatRise, drawToppingSprite, coverRect, ell, circ, rr } from "./art.js?v=20261211r9";
-import { IMG, BOWL, preload, imgURL, loadLazy } from "./assets.js?v=20261211r9";
-import { Audio } from "./audio.js?v=20261211r9";
-import { track, events as playLog, exportJSON as playLogJSON, clearEvents as clearPlayLog } from "./analytics.js?v=20261211r9";
+import { unglue } from "./textfix.js?v=20261211r10";
+import { PondAI } from "./pond-ai.js?v=20261211r10";
+import { createBrain, criticMarkup } from "./pond-ai-ui.js?v=20261211r10";
+import { GAME_TITLE, TAGLINE_TH, TAGLINE_EN, VERSION, STORAGE_KEY, PAL, CHEF, STEPS, INSTR, WEIGHTS, BAKE, BG } from "./config.js?v=20261211r10";
+import { REWARDS, TOPPINGS, TOP_ORDER, TOP_PITCH, RECIPES, CUSTOMERS, REQ_PENALTY, reqText, dayDef, dayOrders, DAY_COUNT, SHOP, SHOP_RENAME, DECOR_POS, difficulty, CORNERS, buildOrder, helloLine, LOOKS, LOOK_TABS, LOOK_DEFAULT, SKINS, CHEF_ON_PLATE, CHEF_SPR, SPECIALS, GUESTS, custDef } from "./content.js?v=20261211r10";
+import { BOOK, PAGES, ZONES, ZONE_RECT, SHELF } from "./levels/book01.js?v=20261211r10";
+import { PERKS, DECOR_PERKS, LOOK_PERKS, DECOR_TOTAL_CAP, BONUS_CAP, bonusTotal, decorTotal, decorLine, lookLine, getPerkFrom, tierOf, perkLine, STAT_ICON } from "./perks.js?v=20261211r10";
+import { questState, questEvent, questText, progressOf, allDone, REWARD, dateStr } from "./quests.js?v=20261211r10";
+import { fx, fxInit, fxUpdate, fxDraw, fxCount, fxReduced, fxQuality, fxClear, FX_MAX } from "./fx.js?v=20261211r10";
+import { prepareTiers, composite } from "./cookbook.js?v=20261211r10";
+import { getStorePrice, restorePurchases, parentalGate, TIPS } from "./store.js?v=20261211r10";
+import { clamp, lerp, TAU, easeOutBack, easeInOutCubic, rng, spring, makeCanvas, rgba } from "./util.js?v=20261211r10";
+import { renderPizza, drawFire, drawGlow, drawPeel, drawPlate, drawHeart, drawSparkle, drawRays, drawDuckSprite, hatRise, drawToppingSprite, coverRect, ell, circ, rr } from "./art.js?v=20261211r10";
+import { IMG, BOWL, preload, imgURL, loadLazy } from "./assets.js?v=20261211r10";
+import { Audio } from "./audio.js?v=20261211r10";
+import { track, events as playLog, exportJSON as playLogJSON, clearEvents as clearPlayLog } from "./analytics.js?v=20261211r10";
 
 const $ = (s) => document.querySelector(s);
 const cv = $("#cv");
@@ -244,6 +244,9 @@ function resize() {
   const e = extents(), so0 = BG.shop.oven;
   L.bgShop = coverRect(BG.W, BG.H, e, BG.shop.focusX, { imgY: BG.shop.counterY, y: Math.max(455, Math.round(H * 0.583)) });
   if (IMG["bg-shop-wide"]) { const im = IMG["bg-shop-wide"]; L.bgRoom = coverRect(im.width, im.height, e, im.width / 2); }
+  // r10 (Nadda: "ห้องยักษ์"): phone portrait title gets its own human-scale painted room (counter at the chef's waist, window left, oven right)
+  L.bgPort = IMG["bg-shop-portrait"] ? (() => { const im = IMG["bg-shop-portrait"], r = coverRect(im.width, im.height, e, im.width / 2), k = r.w / im.width;
+    return { ...r, k, toX: (ix) => r.x + ix * k, toY: (iy) => r.y + iy * k }; })() : null;
   L.bgTable = coverRect(BG.W, BG.H, e, BG.table.focusX);
   L.bgOven = coverRect(BG.W, BG.H, e, BG.oven.focusX);
   // shop diorama (shop scene): the whole painted shop, image rows 120–1060, fitted into the top part of the screen
@@ -298,7 +301,8 @@ function layoutTrays() {
 }
 function extents(sc = 1) { return { x0: -G.ox / G.s, y0: -G.oy / G.s, x1: (G.vw - G.ox) / G.s, y1: (G.vh - G.oy) / G.s }; }
 // polish-1202 (batch 12): where the painted art does not reach the screen edge (tall phones) its edge rows are stretched out — no flat band / seam
-const titleFrame = () => G.scene === "title" && !G.wide && G.L.bgTitle; // r8: phone title uses its own lifted room framing
+const titleFrame = () => G.scene === "title" && !G.wide && G.L.bgTitle;
+const portTitle = () => G.scene === "title" && !G.wide && G.L.bgPort; // r10: portrait room art on the phone title // r8: phone title uses its own lifted room framing
 const shopR = () => titleFrame() ? G.L.bgTitle : G.L.bgShop;
 function edgeFill(g, im, r) {
   const e = extents(); if (!im) return;
@@ -326,6 +330,10 @@ function bg0(name) {
   const L = G.L;
   if (G.wide && ["title", "shop"].includes(G.scene) && ["shop", "dio", "counter"].includes(name)) {
     if (name !== "counter") { const r = L.bgRoom; g.drawImage(IMG["bg-shop-wide"], r.x, r.y, r.w, r.h); vignette(g, extents()); }
+    return (G.bgs[name] = c);
+  }
+  if (portTitle() && ["shop", "counter"].includes(name)) { // r10: phone title = the portrait room (no separate counter overlay)
+    if (name === "shop") { const r = L.bgPort, im = IMG["bg-shop-portrait"]; edgeFill(g, im, r); g.drawImage(im, r.x, r.y, r.w, r.h); vignette(g, extents()); }
     return (G.bgs[name] = c);
   }
   if (name === "table") {
@@ -1283,7 +1291,7 @@ const STEP_SCENES = ["dough", "sauce", "cheese", "toppings", "oven", "slice"];
 
 function enterScene(name) {
   brain?.close();
-  if (["title", "shop"].includes(name) !== ["title", "shop"].includes(G.scene)) G.bgs = {}; // room art has a separate perspective from cooking scenes
+  if (["title", "shop"].includes(name) !== ["title", "shop"].includes(G.scene) || (!G.wide && (name === "title") !== (G.scene === "title"))) G.bgs = {}; // room art has a separate perspective from cooking scenes
   G.prevScene = G.scene; // fix1201: the cookbook re-opens on the current level's page unless we come back from the shop
   G.scene = name; G.sceneT = 0; G.ptr = null; syncWide();
   ALL_UI.forEach((id) => show(id, false));
@@ -1487,7 +1495,11 @@ SCENES.title = {
       // v5c creator: the human chef (same height as the old duck so the hello bubble keeps its room; body centred, peel left)
       // polish-1202: feet stay above the Start button + the bottom card bar; chef stands right of centre so the hello bubble sits beside her head
       G.chef = makeDuck(IMG["chef/l-body"] ? HUMAN : CHEF, 238, Math.round(Math.min(Math.max(base + 12, floor), G.H - (innerHeight <= 720 ? 108 : G.sb + 96) - 70)), clamp((G.H - 170 - 300) / 190, 0.9, 1.45));
-      if (G.chef.look === HUMAN) G.chef.scale *= 0.9; }
+      if (G.chef.look === HUMAN) G.chef.scale *= 0.9;
+      // r10: portrait room — shoes on the stone floor just in front of the counter, so its top lands at the chef's waist; Uncle Na stands on the same floor line
+      const P = !G.wide && G.L.bgPort, td = $("#title-duck");
+      if (P) { G.chef.y = Math.round(Math.min(P.toY(1022), G.H - (innerHeight <= 720 ? 108 : G.sb + 96) - 70)); td.style.bottom = Math.round(G.H - G.chef.y - 4) + "px"; }
+      else td.style.bottom = ""; }
     G.chef.idleBob = true; G.chef.entrance = 0;
     // polish-1202: the chef's shoes stay clear of the «เริ่มเลย!» sign (never stand behind its top edge)
     requestAnimationFrame(() => { const b = $("#btn-start"), ch = G.chef; if (!b || !ch || G.scene !== "title") return;
@@ -2629,8 +2641,8 @@ function cbLayout() {
     return {pageTop,ph,pw,left,dx,kb,bannerTop,tilesTop:bannerTop+212};
   }
   // r8 (Nadda): on phones the painted map is the hero (~2/3 of the screen) and the parchment dock stays compact (~23%)
-  const bannerTop = Math.round(H - sb - 166), room = bannerTop - 10 - pageTop, ph = Math.max(300, Math.min(567, room)), pw = ph * 2 / 3;
-  return {pageTop:pageTop + Math.max(0, (room - ph) / 2),ph,pw,left:(390-pw)/2,kb:1,bannerTop,tilesTop:bannerTop+82,compact:true};
+  const bannerTop = Math.round(H - sb - 200), room = bannerTop - 10 - pageTop, ph = Math.max(300, Math.min(567, room)), pw = ph * 2 / 3;
+  return {pageTop:pageTop + Math.max(0, (room - ph) / 2),ph,pw,left:(390-pw)/2,kb:1,bannerTop,tilesTop:bannerTop+116,compact:true};
 }
 function renderCookbook(anim) {
   const page = G.cbPage, P = PAGES[page - 1], Lt = cbLayout(), k = Lt.pw / 374, el = $("#cookbook");
@@ -2675,7 +2687,7 @@ function renderCookbook(anim) {
   h += `<div class="cb-selected-recipe" style="top:${B+66}px"><span>พิซซ่า${rec.th}</span><div>${Object.entries(rec.need).map(([t,n])=>`<span class="cb-ingredient"><img src="${G.toppingIcons[t]}" alt="">${TOPPINGS[t].th} ×${n}</span>`).join("") || '<span class="cb-ingredient">แป้ง · ซอส · ชีส</span>'}</div></div>`;
   h += `<button id="cb-play" class="btn plank cb-play" style="top:${B+150}px">เล่นด่าน ${selected}</button>`;
   // tile bar (icon set C)
-  const tile = (id, img, th, en, hot) => `<button class="tile${hot ? " hot" : ""}" id="${id}"><img src="${["tile-dress","tile-names","tile-rank"].includes(img) ? `assets/img/ui/${img}.webp?v=20261211r9` : UI(img)}" alt=""><b>${th}</b><small>${en}</small>${id === "t-daily" ? questBadge() : ""}</button>`;
+  const tile = (id, img, th, en, hot) => `<button class="tile${hot ? " hot" : ""}" id="${id}"><img src="${["tile-dress","tile-names","tile-rank"].includes(img) ? `assets/img/ui/${img}.webp?v=20261211r10` : UI(img)}" alt=""><b>${th}</b><small>${en}</small>${id === "t-daily" ? questBadge() : ""}</button>`;
   h += `<div class="tiles" style="top:${Lt.tilesTop}px">${tile("t-dress", "tile-dress", "แต่งตัวเชฟ", "")}${tile("t-tools", "tile-tools", "สกิลเชฟ", "Skills & tools")}${tile("t-ducks", "tile-ducks", "สมุดลูกค้า", "Customers")}${tile("t-rank", "tile-rank", "อันดับ", "Rankings")}</div>`;
   h += `<div class="cb-foot" style="top:${Lt.tilesTop + 92}px">${curN ? `ด่านที่เล่นอยู่: ด่าน ${curN} · ${LV(curN).th}` : "ผ่านครบทุกด่านแล้ว"} · หน้า ${page}/4</div></div>`;
   el.innerHTML = h;
@@ -2694,6 +2706,10 @@ function renderCookbook(anim) {
     const rb = el.querySelector(".bn-ribbon b"); if (rb) { let fs = 18; rb.style.fontSize = ""; while (fs > 13 && rb.scrollWidth > rb.clientWidth + 0.5) rb.style.fontSize = --fs + "px"; }
     S(".bn-ribbon", { top: B + 10 + "px" }); S(".cb-selected-recipe", { top: B + 42 + "px" });
     S("#cb-play", { top: B + 13 + "px", left: "auto", right: "16px", width: "136px" });
+    // r10 (Nadda, level 10): the ingredient pills get their own full-width row under «title + เล่นด่าน X» (wrap, never clipped)
+    { const pills = el.querySelector(".cb-selected-recipe > div"), bot = el.querySelector(".cb-bot");
+      if (pills && bot) { pills.classList.add("cb-pills"); bot.appendChild(pills); pills.style.top = B + 72 + "px";
+        if (pills.scrollHeight > 26) pills.classList.add("two"); } }
     S(".cb-bot .tiles", { top: Lt.tilesTop + "px" });
   }
   // page art
@@ -3245,7 +3261,7 @@ function renderAlbum() {
   const reg = Object.entries(CUSTOMERS).map(([id, c]) => {
     const n = save.met[id] || 0, src = imgURL(c.sprite + "-happy");
     return `<div class="al-card${n ? "" : " off"}" data-id="${id}"><span class="al-art"><img loading="lazy" src="${src}" alt=""></span>
-      <b>${n ? c.th : "ยังไม่เคยเจอ"}</b><small>${n ? (c.roleTh + " · " + ({na:"ชอบเล่าเรื่องนาข้าว",sali:"จำกลิ่นขนมอบได้เสมอ",klah:"ปกป้องทุกคำอร่อย",mali:"ชอบแบ่งพิซซ่าให้เพื่อน",foo:"ชิมสูตรลับหลังเสกคาถา",hoi:"หิวทุกครั้งที่เรือเข้า"})[id]) : "เงาลับริมบึง · เล่นต่อแล้วพบกัน"}</small>
+      <b>${n ? c.th : "ยังไม่เคยเจอ"}</b><small>${n ? (c.roleTh + " · " + ({na:"ชอบเล่าเรื่องนาข้าว",sali:"จำกลิ่นขนมอบได้เสมอ",klah:"ปกป้องทุกคำอร่อย",mali:"ชอบแบ่งพิซซ่าให้เพื่อน",foo:"ชิมสูตรลับหลังเสกคาถา",hoi:"หิวทุกครั้งที่เรือเข้า"})[id]) : "เงาลับริมบึง"}</small>
       <span class="al-n">${n ? `เจอแล้ว ${n} ครั้ง<small>Seen ${n} time${n > 1 ? "s" : ""}</small>` : `เล่นต่อเพื่อพบ<small>Keep playing</small>`}</span></div>`;
   }).join("");
   const sp = SPECIALS.filter((d) => IMG["album/" + d.id]).map((d, i) => {
@@ -3392,8 +3408,8 @@ function drawDecor(c, r, layer) {
 
 // shared shop drawing: living light over the painted shop (oven fire, lamps, fairy bulbs) + decor + customer
 function shopDynamic(c) {
-  const L = G.L, room = G.wide && ["title", "shop"].includes(G.scene), B = room ? L.bgRoom : shopR();
-  const O = room ? { x:B.x+B.w*.815, y:B.y+B.h*.515, r:B.w*.045 } : titleFrame() ? L.ovenT : L.oven;
+  const L = G.L, pt = portTitle(), room = pt || G.wide && ["title", "shop"].includes(G.scene), B = pt ? L.bgPort : room ? L.bgRoom : shopR();
+  const O = pt ? { x:B.toX(769), y:B.toY(684), r:66 * B.k } : room ? { x:B.x+B.w*.815, y:B.y+B.h*.515, r:B.w*.045 } : titleFrame() ? L.ovenT : L.oven;
   if (room) {
     c.save(); c.globalCompositeOperation = "lighter";
     drawGlow(c, O.x, O.y, O.r * 1.5, reduced() ? .22 : .22 + Math.sin(G.t * 2.1) * .035, "236,150,90"); c.restore();
@@ -3565,11 +3581,11 @@ function updateAmbient(dt) {
   G.ambientT = (G.ambientT || 0) - dt;
   if (G.ambientT > 0) return;
   G.ambientT = 1.3;
-  const room = G.wide && ["title", "shop"].includes(G.scene), B = room ? G.L.bgRoom : shopR();
-  const x = room ? B.x + B.w * .23 : B.toX(220), y = room ? B.y + B.h * .43 : B.toY(470);
+  const pt = portTitle(), room = !pt && G.wide && ["title", "shop"].includes(G.scene), B = pt ? G.L.bgPort : room ? G.L.bgRoom : shopR();
+  const x = pt ? B.toX(262) : room ? B.x + B.w * .23 : B.toX(220), y = pt ? B.toY(560) : room ? B.y + B.h * .43 : B.toY(470);
   if (["title", "shop", "order"].includes(G.scene)) {
     emit("dust", x + Math.sin(G.t) * 45, y + Math.cos(G.t * .7) * 60, { vx:4, vy:-5, max:4, size:.65, col:"#fff1c5" });
-    const O = room ? {x:B.x+B.w*.815,y:B.y+B.h*.47} : titleFrame() ? G.L.ovenT : G.L.oven;
+    const O = pt ? {x:B.toX(769),y:B.toY(650)} : room ? {x:B.x+B.w*.815,y:B.y+B.h*.47} : titleFrame() ? G.L.ovenT : G.L.oven;
     fx("steam", O.x, O.y, {size:.55,alpha:.23});
   }
   if (["slice", "serve"].includes(G.scene) && G.pizza?.bake > .65) fx("steam", G.L.px, G.L.py - 25, { size:.55, alpha:.3 });
@@ -3612,7 +3628,7 @@ function render() {
   if (sc === "title") {
     shopDynamic(ctx);
     drawCounterLayer();
-    drawDecor(ctx, shopR(), "front");
+    if (!portTitle()) drawDecor(ctx, shopR(), "front");
     if (G.chef && !G.wide) { const c = ctx, x = G.chef.x, y = G.chef.y - 2; c.save(); c.translate(x, y); c.scale(1, 0.2); // r8: firmer contact shadow on the stone floor
       const gr = c.createRadialGradient(0, 0, 0, 0, 0, 46); gr.addColorStop(0, "rgba(70,34,18,.34)"); gr.addColorStop(0.6, "rgba(70,34,18,.16)"); gr.addColorStop(1, "rgba(70,34,18,0)");
       c.fillStyle = gr; c.beginPath(); c.arc(0, 0, 46, 0, Math.PI * 2); c.fill(); c.restore(); }
@@ -3814,7 +3830,7 @@ function renderRankings() {
     : `${rkIco("star")}<span>ตามหลังอันดับ ${ahead.rank} (<span class="rk-nw">${esc(ahead.chef)}</span>) อยู่ <b>${fmtN(ahead.score - mine.score + (ahead.score === mine.score ? 1 : 0))}</b> คะแนน</span>`;
   $("#rk-me").innerHTML = `<div class="rk-me-top"><span class="rk-pic"><img src="${mine.av}" alt=""></span>
     <span class="rk-who"><b>${esc(mine.chef)}</b><span class="rk-shop">${esc(mine.shop)}</span><em>ลีกเชฟริมบึง${pl ? " · " + pl : ""}</em></span>
-    <span class="rk-pos"><b>#${mine.rank}</b><span class="rk-sc"><img src="assets/img/ui/tile-rank.webp?v=20261211r9" alt="">${fmtN(mine.score)}</span></span></div>
+    <span class="rk-pos"><b>#${mine.rank}</b><span class="rk-sc"><img src="assets/img/ui/tile-rank.webp?v=20261211r10" alt="">${fmtN(mine.score)}</span></span></div>
     <div class="rk-stats"><span>${rkIco("star")}<b>${fmtN(mine.stars)}</b><small>ดาวรวม</small></span><span>${rkIco("pizza")}<b>${fmtN(mine.pizzas)}</b><small>พิซซ่าที่อบ</small></span><span>${rkIco("coin")}<b>${fmtN(mine.coins)}</b><small>เหรียญสะสม</small></span></div>
     <div class="rk-chase">${chase}</div>`;
   const row = (r) => `<div class="rk-row${r.me ? " me" : ""}${r.rank <= 3 ? " top" + r.rank : ""}"><span class="rk-n">${r.rank <= 3 ? rkMedal(r.rank) : r.rank}</span>

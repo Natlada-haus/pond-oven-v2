@@ -1,5 +1,5 @@
 /* KabKab Rounded (= Mali by Cadson Demak, renamed; SIL OFL 1.1, see assets/fonts/OFL-KabKabRounded.txt) */
-@font-face { font-family: "KabKab Rounded"; src: url("../assets/fonts/KabKabRounded-Regular.woff2?v=20261211r9") format("woff2"); font-weight: 100 599; font-display: swap; }
+@font-face { font-family: "KabKab Rounded"; src: url("../assets/fonts/KabKabRounded-Regular.woff2?v=20261211r10") format("woff2"); font-weight: 100 599; font-display: swap; }
 /* polish-1202: thin app-wide — text sets weight 400; number pills and prices also use the regular cut */
 b, strong, h1, h2, h3, h4, h5, h6, th, optgroup { font-weight: 400; } /* Keep the regular cut for semantic emphasis */
 
@@ -258,13 +258,14 @@ input[type=range] { width: 140px; accent-color: var(--mint); touch-action: auto;
 /* ── loading card (reskin v2 preload) ── */
 #loading { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: #D18B72; transition: opacity .35s; }
 #loading.out { opacity: 0; pointer-events: none; }
-.ld-card { width: 230px; background: var(--grain), var(--cream); border: 3px solid var(--line); border-radius: 24px; padding: 16px 18px 16px; text-align: center; box-shadow: 0 4px 0 rgba(107,62,42,.5); }
-.ld-duck { width: 34px; height: 34px; margin: 0 auto 4px; border-radius: 50% 50% 46% 46%; background: #F7EBCB; border: 2.5px solid var(--line); position: relative; animation: ldbob .7s ease-in-out infinite alternate; }
-.ld-duck::after { content: ""; position: absolute; right: -9px; top: 13px; width: 12px; height: 7px; border-radius: 6px; background: #E59A49; border: 2px solid var(--line); }
-@keyframes ldbob { to { transform: translateY(-5px) scaleY(1.05); } }
-.ld-th { font-size: 17px; font-weight: 400; line-height: 1.55; }
-.ld-bar { margin-top: 8px; height: 12px; border-radius: 8px; background: #EBD6B4; border: 2px solid var(--line-s); overflow: hidden; }
-.ld-bar i { display: block; height: 100%; width: 0; background: linear-gradient(#5CC2A9, var(--mint)); transition: width .15s; }
+.ld-card { width: min(272px, 78vw); background: var(--grain), var(--cream); border: 3px solid var(--line); border-radius: 26px; padding: 18px 22px 18px; text-align: center; box-shadow: 0 4px 0 rgba(107,62,42,.5), 0 14px 30px rgba(74,34,18,.18); }
+.ld-pizza { display: block; width: 72px; height: 72px; margin: 0 auto 6px; overflow: visible; transform-origin: 50% 60%; animation: ldwob 1.6s ease-in-out infinite; filter: drop-shadow(0 3px 0 rgba(107,62,42,.18)); }
+@keyframes ldwob { 0%, 100% { transform: rotate(-8deg) translateY(0); } 50% { transform: rotate(8deg) translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .ld-pizza { animation: none; } }
+.ld-th { font-size: 21px; font-weight: 300; line-height: 1.35; color: #4A2A1E; letter-spacing: .3px; white-space: nowrap; }
+.ld-sub { font-size: 15px; font-weight: 300; line-height: 1.5; color: #7A5544; white-space: nowrap; margin-top: 1px; }
+.ld-bar { margin-top: 12px; height: 12px; border-radius: 8px; background: #EBD6B4; border: 2px solid var(--line-s); overflow: hidden; }
+.ld-bar i { display: block; height: 100%; width: 0; background: linear-gradient(#F6C66E, #E59A49); border-radius: 6px; transition: width .15s; }
 
 /* ── v5: customer speech while cooking ── */
 #say { z-index: 2; max-width: 200px; background: var(--grain), #FFFBF1; border: 2.5px solid var(--line); border-radius: 16px 16px 4px 16px; padding: 3px 11px 4px; text-align: right; box-shadow: 0 3px 0 rgba(107,62,42,.4); transform-origin: 100% 100%; }
@@ -1678,3 +1679,18 @@ body.wide .rk-foot { align-self: start; margin-top: 10px; padding: 8px 10px; bor
 .rk-chase { text-wrap: balance; }
 body.wide #btn-tomap.hide + #btn-home { grid-row: 5; }
 .rk-chase .rk-nw { white-space: nowrap; }
+
+/* r10 (Nadda): phone cookbook dock — ingredient pills on their own full-width row (3–6 ingredients wrap cleanly, never clipped) */
+#cookbook.cb-compact .cb-pills { position:absolute; left:18px; right:18px; display:flex; flex-wrap:wrap; justify-content:flex-start; gap:4px 5px; margin:0; white-space:nowrap; }
+#cookbook.cb-compact .cb-pills .cb-ingredient { flex:none; height:21px; line-height:1; gap:2px; }
+#cookbook.cb-compact .cb-pills.two { gap:3px 4px; }
+#cookbook.cb-compact .cb-pills.two .cb-ingredient { height:19px; font-size:11.5px; padding:0 5px; }
+#cookbook.cb-compact .cb-pills.two .cb-ingredient img { width:14px; height:14px; }
+/* r10: loading card sized for desktop windows too */
+@media (min-width: 900px) and (min-height: 600px) {
+  .ld-card { width: 380px; padding: 26px 32px 26px; border-radius: 30px; }
+  .ld-pizza { width: 104px; height: 104px; margin-bottom: 10px; }
+  .ld-th { font-size: 30px; }
+  .ld-sub { font-size: 20px; }
+  .ld-bar { height: 16px; margin-top: 16px; border-radius: 10px; }
+}
