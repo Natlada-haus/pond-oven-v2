@@ -26,7 +26,7 @@ const tierOf = (i) => (i <= 5 ? "easy" : i <= 15 ? "medium" : i <= 19 ? "hard" :
 function knobs(i) {
   const d = difficulty(1, i), k = (d - 10) / 55; // 0 → 1
   const r = (v) => Math.round(v);
-  const half = 0.12 - 0.065 * k; // perfect-bake half width: 0.12 → 0.055
+  const half = Math.max(i <= 2 ? .17 : .12 - .065*k, (.2+.075*k)*.70/2); // perfect-bake half width: 0.12 → 0.055
   const c = 0.96;
   // loop r1: real pressure ramps with the level — faster bake needle, tighter dough, stricter stars
   // (1★ stays easy for an average player at every level; 2★ needs skill from ~L12; 3★ needs a good player from ~L8)

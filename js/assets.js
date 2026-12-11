@@ -1,11 +1,11 @@
 // Image preloader + derived caches (topping sprites with soft shadows, bowls, cheese stamps).
 // Art: hand-drawn style images made with AI image tools (Codex CLI image_generation), −15% orange.
-import { TOPPINGS, TOP_ORDER, CUSTOMERS, SHOP, LOOKS, LOOK_TABS, SPECIALS } from "./content.js";
-import { makeCanvas, rng } from "./util.js";
+import { TOPPINGS, TOP_ORDER, CUSTOMERS, SHOP, LOOKS, LOOK_TABS, SPECIALS } from "./content.js?v=20261211r7";
+import { makeCanvas, rng } from "./util.js?v=20261211r7";
 
 const BASE = "assets/img/";
 const LIST = {
-  "bg-shop": "bg-shop.webp", "bg-shop-wide": "bg-shop-wide.webp", "bg-shop-front": "bg-shop-front.webp", "bg-table": "bg-table.webp", "bg-desk": "bg-desk.webp?v=20261203a", "bg-oven": "bg-oven.webp", "table-wood": "table-wood.webp", "table-gingham": "table-gingham.webp",
+  "bg-shop": "bg-shop.webp", "bg-shop-wide": "bg-shop-wide.webp", "bg-shop-front": "bg-shop-front.webp", "bg-table": "bg-table.webp", "bg-desk": "bg-desk.webp?v=20261211r7", "bg-oven": "bg-oven.webp", "table-wood": "table-wood.webp", "table-gingham": "table-gingham.webp",
   chef: "chef.webp", "chef-nohat": "chef-nohat.webp", peel: "peel.webp", plate: "plate.webp", dough: "dough.webp",
 };
 // customers: <id>-happy | -neutral | -meh
@@ -25,11 +25,17 @@ SHOP.forEach((it) => { if (it.img && !LIST[it.img]) LIST[it.img] = it.img + ".we
 // v6 creator: the layered human chef. Boot loads body + skin mask + the free default layers; every other layer and all tiles
 // load on demand (equipped ones are fetched right after the save is read, the rest when the creator opens).
 LIST["chef/l-body"] = "chef/l-body.webp"; LIST["chef/l-skinmask"] = "chef/l-skinmask.webp";
-const LAZY = { "creator/chef-stage": "creator/chef-stage.webp?v=20261202s5" };
+const LAZY = { "creator/chef-stage": "creator/chef-stage.webp?v=20261211r7" };
+// r7: fetch page art / distant worlds / other customer reaction poses when their screen is requested.
+for (const key of Object.keys(LIST)) {
+  if ((Object.values(CUSTOMERS).some(c => c.sprite !== "na" && key.startsWith(c.sprite + "-") && !key.endsWith("-happy"))) || key.startsWith("book/") || ["bg-desk","bg-table","bg-oven"].includes(key)) {
+    LAZY[key] = LIST[key]; delete LIST[key];
+  }
+}
 const DEFAULT_LAYERS = new Set(["hair-bob", "hat-chef", "top-starter", "bot-khaki", "shoes-sneaker"]);
 LOOKS.forEach((it) => {
-  if (it.layer) { const k = "chef/l-" + it.layer, f = `chef/l-${it.layer}.webp?v=20261203a`; if (DEFAULT_LAYERS.has(it.layer)) LIST[k] = f; else LAZY[k] = f; }
-  if (it.tile) LAZY["chef/" + it.tile] = `chef/${it.tile}.webp?v=20261203a`;
+  if (it.layer) { const k = "chef/l-" + it.layer, f = `chef/l-${it.layer}.webp?v=20261211r7`; if (DEFAULT_LAYERS.has(it.layer)) LIST[k] = f; else LAZY[k] = f; }
+  if (it.tile) LAZY["chef/" + it.tile] = `chef/${it.tile}.webp?v=20261211r7`;
 });
 LOOK_TABS.forEach((t) => { LAZY["chef/t-ico-" + t.k] = `chef/t-${({ hair: "hair", hat: "hat", top: "top", bottom: "bot", shoes: "shoes", acc: "acc" })[t.k]}-${t.ico}.webp`; });
 SPECIALS.forEach((d) => { LAZY["album/" + d.id] = `album/${d.id}.webp`; });
@@ -58,7 +64,7 @@ function buildCheese() {
     const gold = tinted(im, w, h, pad, (g, W, H) => { g.fillStyle = "rgba(238,168,78,.1)"; g.fillRect(0, 0, W, H); }); // as painted, a touch warmer
     // raw = freshly melted: toasted spots washed to warm cream, painted creamy detail kept
     const raw = tinted(im, w, h, pad, (g, W, H) => { g.fillStyle = "rgba(253,241,206,.5)"; g.fillRect(0, 0, W, H); });
-    const burnt = tinted(im, w, h, pad, (g, W, H) => { g.fillStyle = "rgba(92,46,18,.55)"; g.fillRect(0, 0, W, H); });
+    const burnt = tinted(im, w, h, pad, (g, W, H) => { g.fillStyle = "rgba(112,48,16,.52)"; g.fillRect(0, 0, W, H); });
     const sh = makeCanvas(w + pad * 2, h + pad * 2), s = sh.getContext("2d");
     s.shadowColor = "rgba(110,30,12,.6)"; s.shadowBlur = 5; s.shadowOffsetX = 2000;
     s.drawImage(im, pad - 2000, pad, w, h);

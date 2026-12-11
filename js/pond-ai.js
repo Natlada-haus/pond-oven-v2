@@ -89,7 +89,7 @@ export function evaluatePizza(P, craving = null) {
   if(rays.length) {const ideal=2*Math.PI/rays.length; const dev=rays.reduce((s,a,i)=>s+Math.abs((rays[(i+1)%rays.length]+(i===rays.length-1?2*Math.PI:0)-a)-ideal),0)/(2*Math.PI);
     even=clamp(1-dev)*clamp(1-cuts.reduce((s,k)=>s+Math.abs(k.off||0),0)/cuts.length*2);}
   const breakdown=[['flavor','รสตรงใจ',pct(alignment),.32],['spatial','จัดวางสวย',spatial.score,.24],['harmony','ซอสชีสลงตัว',pct(harmony),.18],['bake','อบพอดี',pct(precision),.16],['slice','หั่นเท่ากัน',pct(even),.1]].map(([id,label,score,weight])=>({id,label,score,weight}));
-  const total=Math.round(breakdown.reduce((s,d)=>s+d.score*d.weight,0));
+  const total=Math.min(bake>1.2?64:100,Math.round(breakdown.reduce((s,d)=>s+d.score*d.weight,0)));
   const counts={};tops.forEach(t=>counts[t.type]=(counts[t.type]||0)+1);
   const main=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]).slice(0,2).map(t=>NAMES[t]||'').join('');
   const dishName=`พิซซ่า${main||(sauce>.1?'ซอส':'แป้ง')}${cheese>.5?'ชีส':''}${bake>1.2?'เกรียม':bake>=1?'กรอบ':'อุ่น'}${C.moodName||'ริมบึง'}`;

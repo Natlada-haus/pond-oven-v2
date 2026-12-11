@@ -1,4 +1,4 @@
-import { boot } from "./game.js?v=20261211r6b";
-import { startTextFix } from "./textfix.js";
+import { boot } from "./game.js?v=20261211r7";
+import { startTextFix } from "./textfix.js?v=20261211r7";
 startTextFix();
 boot();

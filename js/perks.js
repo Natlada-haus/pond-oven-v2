@@ -3,15 +3,15 @@
 // Every perk goes through getPerk(stat); totals are clamped so perks help a little but never win for you:
 // score bonus ≤ +5 points, tolerances ≤ +16 %. Normal star thresholds never change (the gold plate only affects L20).
 export const PERKS = {
-  "hat-sage":      { cat: "hat",   stat: "memoryPreviewS", tiers: [1, 1.5, 2],          cost: [120, 200, 320], ico: "eye",   fx: (v) => `ดูหน้าพิซซ่า (ภารกิจจำ) +${v} วิ` },
+  "hat-sage":      { cat: "hat",   stat: "memoryPreviewS", tiers: [1, 1.5, 2],          cost: [120, 200, 320], ico: "eye",   fx: (v) => `ดูหน้าพิซซ่า (ถาดความจำ) +${v} วิ` },
   "hat-bolt":      { cat: "hat",   stat: ["sauceSpeed", "sauceRing"], tiers: [[0.15, 0.04], [0.25, 0.06], [0.35, 0.08]], cost: [100, 180, 300], ico: "bolt", fx: (v) => `ทาซอสเร็ว +${pc(v[0])} · วงซอส +${pc(v[1])}` },
   "hat-knead":     { cat: "hat",   stat: "doughTol",       tiers: [0.05, 0.08, 0.12],   cost: [100, 180, 300], ico: "dough", fx: (v) => `แผ่แป้งง่ายขึ้น +${pc(v)}` },
   "hat-baker":     { cat: "hat",   stat: "bakeWindow",     tiers: [0.08, 0.12, 0.16],   cost: [150, 250, 400], ico: "flame", fx: (v) => `ช่วงอบพอดีกว้างขึ้น +${pc(v)}` },
-  "hat-crown":     { cat: "hat",   stat: "coinMult",       tiers: [0.04, 0.07, 0.10],   cost: [300, 500, 800], ico: "coin",  fx: (v) => `เหรียญจากออเดอร์ +${pc(v)}` },
+  "hat-crown":     { cat: "hat",   stat: "coinMult",       tiers: [0.04, 0.07, 0.10],   cost: [300, 500, 800], ico: "coin",  fx: (v) => `เหรียญจากทุกถาด +${pc(v)}` },
   "plate-cream":   { cat: "plate", stat: "scoreBonusPct",  tiers: [0.02, 0.04, 0.05],   cost: [90, 160, 260],  ico: "smile", fx: (v) => `ลูกค้าพอใจขึ้น คะแนน +${pc(v)}` },
   "plate-daisy":   { cat: "plate", stat: "forgiveSliceDeg", tiers: [6, 9, 12],          cost: [120, 200, 320], ico: "leaf",  fx: (v) => `เส้นช่วยหั่นดูดไกลขึ้น +${v}° · ยกโทษหั่นเบี้ยว` },
   "plate-board":   { cat: "plate", stat: "newRecipeTip",   tiers: [10, 15, 20],         cost: [150, 250, 400], ico: "tip",   fx: (v) => `ทิป +${v} เหรียญ เมื่อเสิร์ฟสูตรของหน้านั้น` },
-  "plate-gold":    { cat: "plate", stat: "royalStarRelief", tiers: [3, 5, 7],           cost: [400, 650, 1000], ico: "crown", fx: (v) => `ออเดอร์ราชา เกณฑ์ดาว −${v} คะแนน` },
+  "plate-gold":    { cat: "plate", stat: "royalStarRelief", tiers: [3, 5, 7],           cost: [400, 650, 1000], ico: "crown", fx: (v) => `ถาดของราชา เกณฑ์ดาว −${v} คะแนน` },
   "decor-lantern": { cat: "decor", stat: "patience",       tiers: [0.10, 0.15, 0.20],   cost: [120, 200, 320], ico: "glass", fx: (v) => `เวลาโบนัสด่านยากนานขึ้น +${pc(v)}` },
   "decor-herb":    { cat: "decor", stat: "bonusToppingChance", tiers: [0.10, 0.15, 0.20], cost: [150, 250, 400], ico: "herb", fx: (v, t) => `โอกาส ${pc(v)} ได้สมุนไพรโบนัส (+${t + 2} คะแนน)` },
 };
@@ -22,8 +22,8 @@ const CLAMP = { scoreBonusPct: 0.05, doughTol: 0.16, bakeWindow: 0.16, sauceRing
 // Each is +2 %; the sum over placed decor + worn outfit bonuses is hard-capped at +15 % (BONUS_CAP, scaled down if ever exceeded) and sits on top of the
 // gear clamps. None of them touches star thresholds, the score bonus or the 3★ rules — every level stays 3★-able with no perks at all.
 export const DECOR_PERKS = {
-  "decor-lemon":    { stat: "coinMult",   v: 0.02, ico: "coin",  th: "เหรียญจากออเดอร์" },
-  "decor-cat":      { stat: "coinMult",   v: 0.02, ico: "coin",  th: "เหรียญจากออเดอร์" },
+  "decor-lemon":    { stat: "coinMult",   v: 0.02, ico: "coin",  th: "เหรียญจากทุกถาด" },
+  "decor-cat":      { stat: "coinMult",   v: 0.02, ico: "coin",  th: "เหรียญจากทุกถาด" },
   "decor-painting": { stat: "patience",   v: 0.02, ico: "glass", th: "เวลาโบนัสด่านยากนานขึ้น" },
   "decor-stool":    { stat: "doughTol",   v: 0.02, ico: "dough", th: "แผ่แป้งง่ายขึ้น" },
   "decor-bunting":  { stat: "bakeWindow", v: 0.02, ico: "flame", th: "ช่วงอบพอดีกว้างขึ้น" },
@@ -48,7 +48,7 @@ export const LOOK_PERKS = {
   "c-hat-sailor":        { stat: "sauceRing",  v: 0.01, ico: "leaf",  th: "วงซอสกว้างขึ้น" },
   "c-hat-mushroom":      { stat: "bakeWindow", v: 0.01, ico: "flame", th: "ช่วงอบพอดีกว้างขึ้น" },
   "c-hat-straw":         { stat: "patience",   v: 0.01, ico: "glass", th: "เวลาโบนัสด่านยากนานขึ้น" },
-  "c-hat-slice":         { stat: "coinMult",   v: 0.02, ico: "coin",  th: "เหรียญจากออเดอร์" },
+  "c-hat-slice":         { stat: "coinMult",   v: 0.02, ico: "coin",  th: "เหรียญจากทุกถาด" },
   "c-hat-gold":          { stat: "bakeWindow", v: 0.02, ico: "flame", th: "ช่วงอบพอดีกว้างขึ้น" },
   // tops (basic: starter — none)
   "c-top-strawberry":    { stat: "patience",   v: 0.01, ico: "glass", th: "เวลาโบนัสด่านยากนานขึ้น" },
@@ -56,14 +56,14 @@ export const LOOK_PERKS = {
   "c-top-mushroom":      { stat: "sauceRing",  v: 0.01, ico: "leaf",  th: "วงซอสกว้างขึ้น" },
   "c-top-cloud":         { stat: "patience",   v: 0.01, ico: "glass", th: "เวลาโบนัสด่านยากนานขึ้น" },
   "c-top-lemon":         { stat: "sauceSpeed", v: 0.01, ico: "bolt",  th: "ทาซอสเร็วขึ้น" },
-  "c-top-pizza":         { stat: "coinMult",   v: 0.01, ico: "coin",  th: "เหรียญจากออเดอร์" },
+  "c-top-pizza":         { stat: "coinMult",   v: 0.01, ico: "coin",  th: "เหรียญจากทุกถาด" },
   "c-top-sweat":         { stat: "bakeWindow", v: 0.01, ico: "flame", th: "ช่วงอบพอดีกว้างขึ้น" },
   "c-top-lotus":         { stat: "patience",   v: 0.01, ico: "glass", th: "เวลาโบนัสด่านยากนานขึ้น" },
   "c-top-sport":         { stat: "sauceSpeed", v: 0.01, ico: "bolt",  th: "ทาซอสเร็วขึ้น" },
-  "c-top-duckhood":      { stat: "coinMult",   v: 0.02, ico: "coin",  th: "เหรียญจากออเดอร์" },
-  "c-top-star":          { stat: "coinMult",   v: 0.02, ico: "coin",  th: "เหรียญจากออเดอร์" },
+  "c-top-duckhood":      { stat: "coinMult",   v: 0.02, ico: "coin",  th: "เหรียญจากทุกถาด" },
+  "c-top-star":          { stat: "coinMult",   v: 0.02, ico: "coin",  th: "เหรียญจากทุกถาด" },
   "c-top-street":        { stat: "sauceSpeed", v: 0.02, ico: "bolt",  th: "ทาซอสเร็วขึ้น" },
-  "c-top-party":         { stat: "coinMult",   v: 0.02, ico: "coin",  th: "เหรียญจากออเดอร์" },
+  "c-top-party":         { stat: "coinMult",   v: 0.02, ico: "coin",  th: "เหรียญจากทุกถาด" },
   "c-top-jacket":        { stat: "bakeWindow", v: 0.02, ico: "flame", th: "ช่วงอบพอดีกว้างขึ้น" },
   "c-top-rain":          { stat: "patience",   v: 0.02, ico: "glass", th: "เวลาโบนัสด่านยากนานขึ้น" },
   // bottoms (basic: khaki — none)
@@ -80,18 +80,18 @@ export const LOOK_PERKS = {
   "c-shoes-boot":        { stat: "doughTol",   v: 0.01, ico: "dough", th: "แผ่แป้งง่ายขึ้น" },
   "c-shoes-sandal":      { stat: "sauceSpeed", v: 0.01, ico: "bolt",  th: "ทาซอสเร็วขึ้น" },
   "c-shoes-deck":        { stat: "sauceSpeed", v: 0.01, ico: "bolt",  th: "ทาซอสเร็วขึ้น" },
-  "c-shoes-star":        { stat: "coinMult",   v: 0.01, ico: "coin",  th: "เหรียญจากออเดอร์" },
-  "c-shoes-red":         { stat: "coinMult",   v: 0.01, ico: "coin",  th: "เหรียญจากออเดอร์" },
-  "c-shoes-duck":        { stat: "coinMult",   v: 0.02, ico: "coin",  th: "เหรียญจากออเดอร์" },
+  "c-shoes-star":        { stat: "coinMult",   v: 0.01, ico: "coin",  th: "เหรียญจากทุกถาด" },
+  "c-shoes-red":         { stat: "coinMult",   v: 0.01, ico: "coin",  th: "เหรียญจากทุกถาด" },
+  "c-shoes-duck":        { stat: "coinMult",   v: 0.02, ico: "coin",  th: "เหรียญจากทุกถาด" },
   "c-shoes-gold":        { stat: "sauceSpeed", v: 0.02, ico: "bolt",  th: "ทาซอสเร็วขึ้น" },
   // held (basic: none, peel — none)
   "c-acc-lemonade":      { stat: "patience",   v: 0.01, ico: "glass", th: "เวลาโบนัสด่านยากนานขึ้น" },
   "c-acc-lantern":       { stat: "bakeWindow", v: 0.01, ico: "flame", th: "ช่วงอบพอดีกว้างขึ้น" },
-  "c-acc-acorn":         { stat: "coinMult",   v: 0.01, ico: "coin",  th: "เหรียญจากออเดอร์" },
-  "c-acc-pizzabox":      { stat: "coinMult",   v: 0.01, ico: "coin",  th: "เหรียญจากออเดอร์" },
+  "c-acc-acorn":         { stat: "coinMult",   v: 0.01, ico: "coin",  th: "เหรียญจากทุกถาด" },
+  "c-acc-pizzabox":      { stat: "coinMult",   v: 0.01, ico: "coin",  th: "เหรียญจากทุกถาด" },
   "c-acc-basil":         { stat: "sauceRing",  v: 0.01, ico: "leaf",  th: "วงซอสกว้างขึ้น" },
   "c-acc-skate":         { stat: "sauceSpeed", v: 0.02, ico: "bolt",  th: "ทาซอสเร็วขึ้น" },
-  "c-acc-plush":         { stat: "coinMult",   v: 0.02, ico: "coin",  th: "เหรียญจากออเดอร์" },
+  "c-acc-plush":         { stat: "coinMult",   v: 0.02, ico: "coin",  th: "เหรียญจากทุกถาด" },
 };
 
 export const BONUS_CAP = 0.15;

@@ -1,7 +1,7 @@
 // v5 game content: toppings, recipes, customers (voices), special requests, days, shop.
 // Everything Thai-first; English is the small second line.
-import { rng } from "./util.js";
-import { BOOK } from "./levels/book01.js";
+import { rng } from "./util.js?v=20261211r7";
+import { BOOK } from "./levels/book01.js?v=20261211r7";
 
 // sprite = image file under assets/img (checked by eye). spicy marks the chili.
 export const TOPPINGS = {
@@ -317,7 +317,7 @@ function dayOrdersBase(n, festival) {
 
 // ── Shop "เครื่องมือเชฟ" (v5c): coins only. perk = id in js/perks.js (real, small effects, 3 tiers);
 // items without a perk are cosmetics (the v5 decorations). Starter hat / plate have NO perk.
-// hat: drawn behind Chef Pang's head, replacing the white hat (push5). plate: used on serve + result + share card. decor: shown in the shop scene.
+// hat: drawn behind Chef Ping's head, replacing the white hat (push5). plate: used on serve + result + share card. decor: shown in the shop scene.
 export const SHOP = [
   { id: "hat-classic", kind: "hat", th: "หมวกเชฟขาว", en: "Classic hat", price: 0, img: null },
   { id: "hat-sage", kind: "hat", th: "หมวกปราชญ์ใบเสจ", en: "Sage leaf hat", perk: true, img: "hats/hat-sage" },
@@ -375,7 +375,7 @@ export const CORNERS = [
 // ── v6 creator: layered chef (body + hair + top + bottom + shoes + hat + held item). ALL cosmetic by default; coins buy looks only.
 // Kept OUT of SHOP; ownership lives in save.owned["c-…"]. Rows come from looks-data.js (generated with the art):
 // [kind, slug, th, en, price, hasLayer]. layer art = assets/img/chef/l-<kind>-<slug>.webp, tile = t-<kind>-<slug>.webp.
-import { LOOK_ROWS, CHEF_SPR } from "./looks-data.js";
+import { LOOK_ROWS, CHEF_SPR } from "./looks-data.js?v=20261211r7";
 export { CHEF_SPR };
 export const LOOK_TABS = [
   { k: "hair", kind: "c-hair", th: "ทรงผม", en: "Hair", ico: "bob" },
@@ -403,25 +403,25 @@ export const CHEF_ON_PLATE = { x: 278, y: 444, k: 0.85 }; // v6: layered sprite 
 // ── v5c album: special ducks — unlocked by CLEARING a level (save.days[n] ≥ 1), never sold, never random.
 // mystery: name stays «ยังไม่รู้» until its level is cleared.
 export const SPECIALS = [
-  { id: "explorer", th: "เป็ดนักสำรวจ", en: "Explorer duck", level: 3 },
-  { id: "pajama", th: "เป็ดชุดนอน", en: "Pajama duck", level: 5 },
-  { id: "party", th: "เป็ดปาร์ตี้", en: "Party duck", level: 7 },
-  { id: "clover", th: "เป็ดใบโคลเวอร์", en: "Clover duck", level: 10 },
-  { id: "rain", th: "เป็ดก้อนเมฆฝน", en: "Rain-cloud duck", level: 13 },
-  { id: "bubble", th: "เป็ดฟองสบู่", en: "Bubble duck", level: 16, mystery: true },
+  { id: "explorer", bio: "มีแผนที่ใหม่ทุกครั้งที่มา", th: "เป็ดนักสำรวจ", en: "Explorer duck", level: 3 },
+  { id: "pajama", bio: "ชอบมื้ออุ่น ๆ ก่อนเข้านอน", th: "เป็ดชุดนอน", en: "Pajama duck", level: 5 },
+  { id: "party", bio: "พร้อมฉลองทุกถาดที่หอมกรุ่น", th: "เป็ดปาร์ตี้", en: "Party duck", level: 7 },
+  { id: "clover", bio: "พกใบโคลเวอร์มาแบ่งโชค", th: "เป็ดใบโคลเวอร์", en: "Clover duck", level: 10 },
+  { id: "rain", bio: "ชอบฟังเสียงฝนหน้าเตาอุ่น", th: "เป็ดก้อนเมฆฝน", en: "Rain-cloud duck", level: 13 },
+  { id: "bubble", bio: "เป่าฟองสบู่ระหว่างรอถาดโปรด", th: "เป็ดฟองสบู่", en: "Bubble duck", level: 16, mystery: true },
   // batch 13: 12 special guests (extra, on top of the 6 above). Same rule: unlocked by clearing the level, never sold, never random.
-  { id: "sunny", th: "เป็ดซันนี่", en: "Sunny", level: 2, guest: true },
-  { id: "berry", th: "เป็ดเบอร์รี่", en: "Berry", level: 4, guest: true },
-  { id: "moss", th: "เป็ดมอส", en: "Moss", level: 6, guest: true },
-  { id: "momo", th: "เป็ดโมโม่", en: "Momo", level: 8, guest: true },
-  { id: "bobby", th: "เป็ดบ็อบบี้", en: "Bobby", level: 9, guest: true },
-  { id: "snowy", th: "เป็ดสโนวี่", en: "Snowy", level: 11, guest: true },
-  { id: "biscuit", th: "เป็ดบิสกิต", en: "Biscuit", level: 12, guest: true },
-  { id: "ash", th: "เป็ดแอช", en: "Ash", level: 14, guest: true },
-  { id: "avocado", th: "เป็ดอะโวคาโด", en: "Avocado", level: 15, guest: true },
-  { id: "plum", th: "เป็ดพลัม", en: "Plum", level: 17, guest: true },
-  { id: "rosie", th: "เป็ดโรซี่", en: "Rosie", level: 18, guest: true },
-  { id: "puddle", th: "เป็ดพัดเดิ้ล", en: "Puddle", level: 20, guest: true },
+  { id: "sunny", bio: "ยิ้มสดใสเหมือนแสงเช้า", th: "เป็ดซันนี่", en: "Sunny", level: 2, guest: true },
+  { id: "berry", bio: "ชอบผลไม้กับเรื่องเล่าหวาน ๆ", th: "เป็ดเบอร์รี่", en: "Berry", level: 4, guest: true },
+  { id: "moss", bio: "แวะพักจากการเดินป่า", th: "เป็ดมอส", en: "Moss", level: 6, guest: true },
+  { id: "momo", bio: "จดสูตรโปรดลงสมุดเล่มจิ๋ว", th: "เป็ดโมโม่", en: "Momo", level: 8, guest: true },
+  { id: "bobby", bio: "ชอบนับชิ้นก่อนแบ่งเพื่อน", th: "เป็ดบ็อบบี้", en: "Bobby", level: 9, guest: true },
+  { id: "snowy", bio: "ชอบผ้าพันคอและเตาอุ่น", th: "เป็ดสโนวี่", en: "Snowy", level: 11, guest: true },
+  { id: "biscuit", bio: "ชอบกลิ่นขอบแป้งอบกรอบ", th: "เป็ดบิสกิต", en: "Biscuit", level: 12, guest: true },
+  { id: "ash", bio: "ชอบมองควันเตาในยามเย็น", th: "เป็ดแอช", en: "Ash", level: 14, guest: true },
+  { id: "avocado", bio: "รักผักสดและมื้ออิ่มใจ", th: "เป็ดอะโวคาโด", en: "Avocado", level: 15, guest: true },
+  { id: "plum", bio: "ชอบนัดเพื่อนมาชิมด้วยกัน", th: "เป็ดพลัม", en: "Plum", level: 17, guest: true },
+  { id: "rosie", bio: "พกดอกไม้มาทักทายเชฟ", th: "เป็ดโรซี่", en: "Rosie", level: 18, guest: true },
+  { id: "puddle", bio: "ชอบเดินลุยแอ่งน้ำหลังฝน", th: "เป็ดพัดเดิ้ล", en: "Puddle", level: 20, guest: true },
 ];
 
 // ── v6 stage 2: play-reward outfits. Locked until the condition is met (never bought with coins); the unlock shows on the tile.

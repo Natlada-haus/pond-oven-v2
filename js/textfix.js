@@ -2,7 +2,7 @@
 // 1) Thai words that the browser's dictionary splits badly («อ / อเดอร์», «ปลด / ล็อก») are glued with WORD JOINER (U+2060)
 // 2) English sub-lines are dropped everywhere except the title screen (Thai-only UI; the title keeps a ≥13px English line)
 const WJ = "\u2060";
-const GLUE = ["ออเดอร์", "ดาวใหม่", "สูตรใหม่", "ด่านแรก", "ไว้แต่งสวย", "วงซอส", "ทุกด่าน", "เกณฑ์ดาว", "เวลาโบนัส", "หิมะโปรยในร้าน", "ง่ายขึ้น", "เร็วขึ้น", "กว้างขึ้น", "นานขึ้น", "ช่วงอบพอดี", "สูตรพิเศษ", "อุ่นใจหน้าหนาว", "จ่ายครั้งเดียว", "หรือเหรียญ", "ของเพื่อน", "ช่วยเล่นนิดหน่อย", "สูตรของหน้านั้น", "รวมสูงสุด", "เหรียญจากออเดอร์", "ชิ้นเล็ก", "ถาดกลาง", "ปราสาทราชาเป็ด", "ของราชา", "ยกโทษ", "ทีมทำเกม", "ราชาเป็ด", "ปลดล็อก", "ท็อปปิ้ง", "พิซซ่า", "เหรียญ", "ราชโองการ", "มาการิต้า", "เปปเปอโรนี", "โหระพา", "มะเขือเทศ", "เห็ด", "ชีส", "ซอส", "แป้ง",
+const GLUE = ["ออเดอร์", "ดาวใหม่", "สูตรใหม่", "ด่านแรก", "ไว้แต่งสวย", "วงซอส", "ทุกด่าน", "เกณฑ์ดาว", "เวลาโบนัส", "หิมะโปรยในร้าน", "ง่ายขึ้น", "เร็วขึ้น", "กว้างขึ้น", "นานขึ้น", "ช่วงอบพอดี", "สูตรพิเศษ", "อุ่นใจหน้าหนาว", "จ่ายครั้งเดียว", "หรือเหรียญ", "ของเพื่อน", "ช่วยเล่นนิดหน่อย", "สูตรของหน้านั้น", "รวมสูงสุด", "เหรียญจากทุกถาด", "ชิ้นเล็ก", "ถาดกลาง", "ปราสาทราชาเป็ด", "ของราชา", "ยกโทษ", "ทีมทำเกม", "ราชาเป็ด", "ปลดล็อก", "ท็อปปิ้ง", "พิซซ่า", "เหรียญ", "ราชโองการ", "มาการิต้า", "เปปเปอโรนี", "โหระพา", "มะเขือเทศ", "เห็ด", "ชีส", "ซอส", "แป้ง",
   "บันทึก", "รายการโปรด", "ของแต่งร้าน", "เครื่องมือ", "ตั้งค่า", "สนับสนุน", "ลูกค้า", "ดาว", "ด่าน", "คะแนน", "เชฟ", "ร้าน", "ใส่อยู่", "โบนัส", "เล็กน้อย",
   "อัปเกรด", "สูงสุด", "เลื่อนดู", "เพิ่มเติม", "ทั้งหมด", "ประจำวัน", "หมู่บ้าน", "ตำรา", "เล่ม", "บทสอน", "เข้าใจแล้ว", "ข้ามบทสอน", "เสร็จแล้ว", "ลองใหม่",
   "เมนู", "สูตร", "ใบเสจ", "หมวก", "จาน", "มุมพิเศษ", "เทศกาล", "ไม่ต้อง", "เงินจริง", "เลือก", "ทรงผม", "รองเท้า", "กางเกง", "เสื้อ", "ของถือ", "สีผิว",
@@ -41,7 +41,19 @@ function sweep(root) {
 }
 export function startTextFix() {
   sweep(document.body);
-  let busy = false;
-  const mo = new MutationObserver((list) => { if (busy) return; busy = true; try { for (const m of list) { if (m.type === "characterData") sweep(m.target); else m.addedNodes.forEach(sweep); if (m.type === "childList" && m.target.nodeType === 1) sweep(m.target); } } finally { mo.takeRecords(); busy = false; } });
-  mo.observe(document.body, { subtree: true, childList: true, characterData: true });
+  const ignored = "#coin-n,#timer-n,#pct,#bar-fill,#ai-brain,#r-score";
+  const pending = new Set(); let frame = 0;
+  const mo = new MutationObserver(list => {
+    for (const m of list) {
+      const el = m.target.nodeType === 1 ? m.target : m.target.parentElement;
+      if (el?.closest(ignored)) continue;
+      if (m.type === "characterData") pending.add(m.target);
+      else m.addedNodes.forEach(n => pending.add(n));
+    }
+    if (pending.size && !frame) frame = requestAnimationFrame(() => {
+      frame = 0; for (const n of pending) if (n.isConnected) sweep(n);
+      pending.clear(); mo.takeRecords();
+    });
+  });
+  mo.observe(document.body, {subtree:true,childList:true,characterData:true});
 }

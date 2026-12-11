@@ -1,8 +1,8 @@
 // Pizza, fire and FX are painted in code; ducks, toppings, bowls and backgrounds are
 // hand-drawn sprite images (see assets.js). Colours follow the −15%-orange palette.
-import { PAL } from "./config.js";
-import { TAU, clamp, mix, rng, makeCanvas } from "./util.js";
-import { IMG, TOP, CHEESE } from "./assets.js?v=20261211r6b";
+import { PAL } from "./config.js?v=20261211r7";
+import { TAU, clamp, mix, rng, makeCanvas } from "./util.js?v=20261211r7";
+import { IMG, TOP, CHEESE } from "./assets.js?v=20261211r7";
 
 const OUT = PAL.outline;
 const OUT_SOFT = "rgba(107,62,42,.62)";
@@ -72,7 +72,7 @@ export function drawDuckSprite(c, img, o) {
   c.scale(1 + sq, 1 - sq);
   if (o.flip) c.scale(-1, 1);
   c.imageSmoothingQuality = "high";
-  // v5c push5: a shop hat is drawn BEHIND Chef Pang's head (like the built-in white hat), then the hat-free chef on top,
+  // v5c push5: a shop hat is drawn BEHIND Chef Ping's head (like the built-in white hat), then the hat-free chef on top,
   // so the head dome + tuft overlap the band, the hat sits on the crown and the brows always stay visible.
   if (o.hat) { drawHatOn(c, o.hat, w, h); c.drawImage(IMG["chef-nohat"] || img, -w / 2, -h, w, h); }
   else c.drawImage(img, -w / 2, -h, w, h);
@@ -241,7 +241,7 @@ export function renderPizza(cv, P, t) {
     } else g.arc(0, 0, d * k, 0, TAU);
   };
 
-  const cc = raw ? crustColor(b) : mix(crustColor(Math.max(b, 0.85)), "#DC9440", 0.42); // warm golden crust once stretched
+  const cc = raw ? crustColor(b) : b > 1.08 ? mix("#D69A4D", "#663018", clamp((b-1.08)/.55)) : mix("#F3D7A0", "#D99440", clamp(b)); // warm golden crust once stretched
   // soft drop shadow
   g.save(); g.shadowColor = "rgba(80,40,20,.35)"; g.shadowBlur = U * 0.07; g.shadowOffsetY = U * 0.035;
   shape(); g.fillStyle = cc; g.fill(); g.restore();
@@ -367,7 +367,7 @@ export function renderPizza(cv, P, t) {
   if (b > 0.2) {
     g.save(); g.globalCompositeOperation = "source-atop";
     g.fillStyle = `rgba(205,145,72,${0.1 * clamp(b)})`; g.fillRect(-S, -S, S * 2, S * 2);
-    if (b > 1.08) { g.fillStyle = `rgba(55,28,12,${clamp((b - 1.08) / 0.5) * 0.62})`; g.fillRect(-S, -S, S * 2, S * 2); }
+    if (b > 1.08) { g.fillStyle = `rgba(108,46,16,${clamp((b - 1.08) / 0.5) * 0.48})`; g.fillRect(-S, -S, S * 2, S * 2); }
     g.restore();
   }
   // leopard char spots on rim

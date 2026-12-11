@@ -1,5 +1,17 @@
 # Pond Oven: Changelog
-Web prototype (static HTML/JS/canvas, no build step), live at https://natlada-haus.github.io/pond-oven/. Development stays on the web; the latest web version is the reference for a future native app port (P'Joe). All times are ICT (UTC+7).
+Web prototype (static HTML/JS/canvas, no build step), live at https://natlada-haus.github.io/pond-oven-v2/. Development stays on the web; the latest web version is the reference for a future native app port (P'Joe). All times are ICT (UTC+7).
+
+## 20261211r7 · Team Mega-Polish · 11 Dec 2026
+- Clean first visit: naming is opt-in from the tile or pencil, with a short เชฟปิ๊ง greeting and an existing painted Uncle Na duck, gentle reduced-motion-aware breathing and a contact shadow.
+- Balanced framed cookbook recipe card with a primary level CTA, selection-specific ingredients, deep cocoa parchment text, one Quests and one Settings control, and 48 px mobile map controls. Mobile keeps the selected label clear of the other level numbers.
+- Oven tutorial pauses baking; Levels 1–2 have a generous green window and every level has at least 0.65 seconds. Dough snaps at 100%, dismisses its hint and glows. Warm raw/golden/charred crust rendering preserves the pizza silhouette and smoke. Burnt results cap at one star and 64 points, including AI critic totals.
+- Coin multipliers round up. Cleared-level replays pay 35% of normal order coins; retrying the same replay tray cannot farm another payment.
+- Sharp customer reaction portraits on results; 810×1080 JPEG share cards include custom shop/chef names, a reaction quote, score badge and v2 watermark, with generous footer space.
+- Crisp cocoa customer mystery silhouettes and short duck bios; readable regular-weight Shop buttons, full dress-up labels, larger touch targets, and a solid sticky Settings header containing its close control.
+- Consistent demo purchase labels before tapping, cosmetic/bonus labels, voluntary pizza-tip copy and Books 3–5 recipe teasers. Added bilingual privacy page, font license and Mali/Cadson Demak credits.
+- Updated canonical/OG/Twitter/schema/share URLs, robots/sitemap, accessible viewport and all runtime cache keys. Favicon derived from existing `assets/meta/icon-192.png` using Python Pillow; no new illustration assets.
+- One regular font request; deferred cookbook/gameplay backgrounds, customer sprites and world art; lazy album thumbnails. Text fixes batch only changed subtrees and ignore ticking HUD nodes. Production debug/cheat hooks are disabled; localhost QA requires explicit opt-in. Judge AI Brain stays available.
+- Validated in Chromium at 1920×1080, 1366×768 and touch 390×844, plus title framing at 1440×900; real-pointer Level 1 runs, AI craving/inspector, burn/scoring/economy, share, Settings, Tools and privacy checks. Evidence and logs live under `/tmp/pond-oven-v2-test/`.
 
 ## 20261211r6b · 11 Dec 2026
 - Full-body live chef on the Tools screen, reusing the outfit compositor with equipped tool hats and free preview buttons. Desktop chef stands beside the board; phone preview keeps the item list clear.

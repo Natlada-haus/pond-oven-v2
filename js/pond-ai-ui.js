@@ -1,4 +1,4 @@
-import { PondAI } from './pond-ai.js?v=20261211r6b';
+import { PondAI } from './pond-ai.js?v=20261211r7';
 // Native viewport drawer: independent of the game's scaled 390px stage.
 export function createBrain(read, force) {
   const button=document.createElement('button');button.id='ai-brain-button';button.className='ai-quiet hide';button.textContent='✦ AI Brain';button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls','ai-brain');
@@ -11,7 +11,7 @@ export function createBrain(read, force) {
   drawer.querySelector('button').onclick=close;
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&opened){e.stopPropagation();close();}});
   const toggle=document.querySelector('#ai-craving-toggle');toggle.onclick=()=>force(toggle.getAttribute('aria-pressed')!=='true');
-  function update(){const data=read(opened), active=['dough','sauce','cheese','toppings','oven','slice','result'].includes(data.scene);
+  function update(){const data=read(opened), active=['dough','sauce','cheese','toppings','oven','slice','result'].includes(data.scene) && !document.body.classList.contains('tut-on');
     if(lastTop!==data.faceBottom) { lastTop=data.faceBottom; drawer.style.setProperty('--ai-panel-top',(lastTop||116)+'px'); button.style.setProperty('--ai-button-top',(lastTop||12)+'px'); }
     if(lastScene!==data.scene) {lastScene=data.scene;button.dataset.scene=data.scene;}
     button.classList.toggle('hide',!active);if(!active&&opened)close();

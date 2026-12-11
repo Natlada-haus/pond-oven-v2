@@ -5,7 +5,7 @@
 export const GAME_TITLE = "Pond Oven";
 export const TAGLINE_TH = "ร้านพิซซ่าริมบึง ของเพื่อน ๆ เป็ด";
 export const TAGLINE_EN = "Pizza for the pond ducks";
-export const VERSION = "v5c";
+export const VERSION = "v2 · 20261211r7";
 
 export const STORAGE_KEY = "dkp.save.v1"; // same key as v4: coins carry over
 
@@ -43,16 +43,16 @@ export const STEPS = [
 ];
 
 export const INSTR = {
-  dough:    { th: "ลากนิ้วแผ่แป้งให้ใหญ่ถึงเส้นวงกลม", en: "Drag outward until the dough reaches the circle" },
+  dough:    { th: "ลากเพื่อแผ่แป้งให้ถึงเส้นวงกลม", en: "Drag outward until the dough reaches the circle" },
   doughThin:{ th: "แป้งบาง: แผ่ให้ถึงวงกลมวงนอกนะ", en: "Thin crust: stretch to the outer circle" },
-  sauce:    { th: "วนนิ้วเป็นวงกลม ทาซอสให้ทั่วแป้ง", en: "Swirl your finger to spread the sauce" },
+  sauce:    { th: "วนเป็นวงกลม ทาซอสให้ทั่วแป้ง", en: "Swirl to spread the sauce" },
   cheese:   { th: "แตะค้างแล้วลาก โรยชีสให้ทั่ว", en: "Hold and drag to sprinkle cheese" },
   cheeseX:  { th: "ชีสเยอะพิเศษ: โรยซ้ำให้หนาทั้งถาด", en: "Extra cheese: go over it twice" },
   toppings: { th: "ลากท็อปปิ้งจากชามมาวางตามสูตร", en: "Drag toppings from the bowls · drag off to remove" },
   oven:     { th: "ดันพายขึ้นไปในเตา", en: "Swipe the peel up into the oven" },
   oven2:    { th: "แตะ “เอาออก!” ตอนเข็มอยู่ในช่องเขียว", en: "Tap “Take out!” in the green zone" },
   oven2c:   { th: "อบกรอบพิเศษ: เอาออกช่วงท้ายของช่องเขียว", en: "Extra crispy: take out late in the green zone" },
-  slice:    { th: "ปาดนิ้วผ่านกลางพิซซ่า {c} ครั้ง ได้ {n} ชิ้น", en: "Swipe {c} straight cuts through the middle → {n} slices" },
+  slice:    { th: "ปาดผ่านกลางพิซซ่า {c} ครั้ง ได้ {n} ชิ้น", en: "Swipe {c} straight cuts through the middle → {n} slices" },
 };
 
 // Scoring weights (sum 100)

@@ -2,9 +2,9 @@
 // Day index = (local days since the first play) % 30 + 1, so every player starts on day 1 and loops after 30.
 // Missing a day loses nothing: no streaks, no pressure copy. Resets at local midnight.
 // Retry-safe: each quest credits a given order/level at most once (the best attempt counts, never the sum).
-import { DAILY_ROTATION } from "./quests-data.js";
+import { DAILY_ROTATION } from "./quests-data.js?v=20261211r7";
 export { DAILY_ROTATION };
-import { TOPPINGS, RECIPES, CUSTOMERS } from "./content.js";
+import { TOPPINGS, RECIPES, CUSTOMERS } from "./content.js?v=20261211r7";
 
 export const REWARD = { chest: { coins: 50, stars: 1 } };
 const SLOT_REWARD = [{ coins: 20, stars: 0 }, { coins: 30, stars: 0 }, { coins: 40, stars: 1 }];
@@ -61,7 +61,7 @@ export function questText(q) {
     case "clear_any": return [`ผ่านด่านไหนก็ได้ ${t} ด่าน`, `Clear any ${t} levels`];
     case "clear_new": return [`ผ่านด่านใหม่ ${t} ด่าน`, `Clear a new level`];
     case "hard_level": return [`ผ่านด่านยาก (16–19) ${t} ด่าน`, `Clear a hard level`];
-    case "royal_star": return ["ได้ 2 ดาวขึ้นไปในออเดอร์ราชา", "2+ stars on the royal order"];
+    case "royal_star": return ["ได้ 2 ดาวขึ้นไปในถาดของราชา", "2+ stars on the royal order"];
     case "royal_try": return [`เล่นออเดอร์พิเศษจากราชา ${t} ครั้ง`, "Play the royal order"];
     case "replay_star": return [`เล่นด่านเก่าให้ได้ดาวเพิ่ม ${t} ดวง`, `Win ${t} more star(s) on old levels`];
     case "page_recipe": return [`เสิร์ฟสูตรที่เพิ่งปลดล็อกล่าสุด ${t} ถาด`, `Serve your newest recipe ×${t}`];

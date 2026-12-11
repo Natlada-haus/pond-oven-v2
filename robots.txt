@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://natlada-haus.github.io/pond-oven-v2/sitemap.xml
